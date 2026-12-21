@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandon's Rentals</title>
+<meta name="claude:search" content="A small landlord company's website for a few rental homes. Visitors filter homes by availability, open a full listing with rent, size, utilities and features, read how renting works and the FAQ, apply through a rental application, and tenants can open a repair request form. Brick-red illustrated header with three houses and a dark top bar, like a local property management homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1d1716,#f4eeec);--mute:light-dark(#5e5452,#b9adaa);--brick:#a93a28;--brickd:#7e2a1c;--sky:#7cc6fe;--card:light-dark(#f7f1ef,#211a1b);--line:light-dark(#e6dbd8,#3a2f2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+h3{font-size:21px}
+p{max-width:65ch}
+nav{position:sticky;top:0;z-index:5;background:var(--brickd);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{font-size:19px;margin-right:auto;white-space:nowrap}
+nav a{text-decoration:none;font-weight:600;padding:10px 0}
+nav a:hover{text-decoration:underline}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:560px){nav .links a:not(.go){display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none;font-size:17px;border:0;cursor:pointer}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.primary{background:#fff;color:var(--brickd)}
+.solid{background:var(--brick);color:#fff}
+.ghost{border:2px solid #fff;color:#fff}
+nav .go{background:#fff;color:var(--brickd);border-radius:999px;padding:8px 16px}
+header{background:var(--brick);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+header p{font-size:18px;color:#ffe9e4}
+header .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+header svg{width:100%;height:auto;display:block}
+@media(max-width:780px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;border-top:1px solid #ffffff55;padding-top:18px}
+.facts div{font-size:14px;color:#ffe9e4}.facts strong{display:block;font-size:28px;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:24px}
+.prop{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.prop svg{display:block;width:100%;height:auto}
+.prop .in{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prop .addr{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+.tags span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
+.rent{font-size:26px;font-weight:800;color:var(--brick)}
+.rent small{font-size:15px;color:var(--mute);font-weight:400}
+.status{font-weight:600;font-size:14px}
+.prop .btn{margin-top:auto;align-self:flex-start}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:24px;counter-reset:s}
+.steps div{border-top:4px solid var(--brick);padding-top:14px}
+.steps b{display:block;font-size:19px;margin-bottom:4px}
+.apply{background:var(--brickd);color:#fff}
+.apply .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.apply p,.apply li{color:#ffe9e4}
+.apply ul{padding-left:20px;margin:12px 0 0}
+.apply .box{background:#fff;color:#1d1716;border-radius:16px;padding:26px}
+.apply .box p{color:#5e5452}
+@media(max-width:780px){.apply .wrap{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer;min-height:28px;font-size:17px}
+details p{margin:8px 0 0;color:var(--mute)}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin:16px 0 0}
+.contact dt{color:var(--mute)}.contact dd{margin:0;font-weight:600;font-size:18px}
+footer{background:#1d1716;color:#d9cfcc;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.prop{cursor:pointer}
+.prop:hover h3{text-decoration:underline}
+.prop .acts2{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.out{border:2px solid var(--brick);color:var(--brick);background:transparent}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800;color:#fff;align-self:flex-start}
+.b-available{background:#1f7a4a}.b-soon{background:#c47a0a}.b-rented{background:#6b605e}
+dialog{border:0;padding:0;border-radius:18px;width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.dh{background:var(--brick);color:#fff;padding:22px clamp(18px,3vw,32px);display:flex;gap:16px;align-items:flex-start}
+.dh div{flex:1}.dh p{margin:6px 0 0;color:#ffe9e4}
+.x{background:#fff;color:var(--brickd);width:44px;height:44px;border-radius:50%;border:0;font-size:24px;font-weight:800;cursor:pointer;flex:none}
+.db{padding:clamp(18px,3vw,32px)}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px}
+.gal>*{flex:0 0 min(100%,420px);scroll-snap-align:start;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--card)}
+.gal img,.gal svg{width:100%;height:100%;object-fit:cover;display:block}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px;margin:20px 0}
+.kf div{background:var(--card);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.kf strong{display:block;font-size:22px;color:var(--ink)}
+.sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 32px;margin-top:8px}
+.sec h4{margin:0 0 6px;font-size:17px;color:var(--brick)}
+.sec ul{margin:0;padding-left:18px}.sec li{margin:3px 0}
+.dfoot{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.top{background:#1d1716;color:#f4eeec;font-size:14px;padding:0 max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;min-height:40px}
+.top a{text-decoration:none;font-weight:600}.top a:hover{text-decoration:underline}
+.top .lease{margin-right:auto;color:#ffc9bd}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--brick);border-color:var(--brick);color:#fff}
+.repair{background:var(--card)}
+.emerg{background:var(--brickd);color:#fff;border-radius:12px;padding:16px 20px;margin:18px 0 6px;max-width:900px}
+.emerg a{color:#fff;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font-weight:600}
+.chips label small{flex-basis:100%;font-weight:400;color:var(--mute);font-size:13px;padding-left:26px}
+.chips input{width:18px;height:18px;accent-color:var(--brick);margin:0}
+.chips label:has(input:checked){border-color:var(--brick);background:color-mix(in srgb,var(--brick) 10%,var(--bg))}
+.warn{border-left:4px solid var(--brick);background:var(--card);padding:14px 18px;border-radius:8px;margin-top:20px}
+.rform{background:var(--bg);border-radius:16px;padding:clamp(18px,3vw,32px);margin-top:20px;max-width:900px;display:grid;gap:22px}
+.rform fieldset,.rform .q{border:0;margin:0;padding:0;display:grid;gap:8px}
+.rform legend,.rform label.t{font-weight:800;font-size:17px;padding:0;margin-bottom:6px}
+.rform .req{color:var(--brick)}
+.rform .help{color:var(--mute);font-size:14px;margin:-4px 0 4px}
+.rform input[type=text],.rform input[type=tel],.rform input[type=email],.rform textarea,.rform select{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px Archivo,system-ui,sans-serif}
+.rform textarea{min-height:120px;resize:vertical}
+.rform input:focus-visible,.rform textarea:focus-visible,.rform select:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.rform .chips label{display:flex}
+.rform .err{color:var(--brick);font-weight:600;font-size:14px}
+.rform .bad input[type=text],.rform .bad input[type=tel],.rform .bad textarea,.rform .bad select,.rform .bad .chips label{border-color:var(--brick)}
+.rform .other{margin-top:6px}
+.rform h3{margin-top:8px;color:var(--brick)}
+.rdone{background:var(--bg);border-radius:16px;padding:28px;margin-top:20px;max-width:900px;border-left:6px solid #1f7a4a}
+.rdone h3{margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><span class="lease">Now leasing for 2027</span><a href="tel:+15555550142">(555) 555-0142</a><a href="#repair">Request a repair</a><a href="#contact">Tenant portal</a></div></div>
+<nav><div class="wrap"><b>Brandon's Rentals</b><div class="links"><a href="#homes">Homes</a><a href="#repair">Repairs</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="go" href="#apply">Apply</a></div></div></nav>
+
+<header class="band"><div class="wrap">
+  <div>
+    <h1>Well-kept homes from a team that picks up the phone</h1>
+    <p>Brandon's Rentals manages a small group of rental homes. Quick repairs, straight answers, and one team you deal with from your first tour to move-out.</p>
+    <div class="acts"><a class="btn primary js-form" href="#apply">Apply for a rental</a><a class="btn ghost" href="#homes">See the homes</a></div>
+    <div class="facts"><div><strong>3</strong>homes</div><div><strong>1</strong>team to call</div><div><strong>24h</strong>repair response</div></div>
+  </div>
+  <svg viewBox="0 0 640 400" role="img" aria-label="Illustration of three houses on a street at dusk">
+    <defs>
+      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9573f"/><stop offset="1" stop-color="#f0a77f"/></linearGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset="1" stop-color="#ffc35a"/></linearGradient>
+    </defs>
+    <rect width="640" height="400" rx="18" fill="url(#sk)"/>
+    <circle cx="510" cy="96" r="44" fill="#ffdcb0" opacity=".85"/>
+    <path d="M0 270 Q120 220 240 252 T470 238 T640 250 V400 H0Z" fill="#b14a35" opacity=".55"/>
+    <path d="M0 300 Q160 262 320 290 T640 282 V400 H0Z" fill="#8f3524" opacity=".6"/>
+    <!-- house 1 -->
+    <g>
+      <rect x="44" y="200" width="150" height="130" fill="#fbf3ee"/>
+      <rect x="150" y="200" width="44" height="130" fill="#e5d3ca"/>
+      <path d="M30 206 L119 132 L208 206Z" fill="#4a2a24"/><path d="M119 132 L208 206 L180 206Z" fill="#33201c"/>
+      <rect x="66" y="228" width="34" height="34" fill="url(#gl)"/><rect x="132" y="228" width="34" height="34" fill="url(#gl)"/>
+      <rect x="100" y="272" width="36" height="58" fill="#a93a28"/>
+    </g>
+    <!-- house 2 -->
+    <g>
+      <rect x="236" y="168" width="176" height="162" fill="#ffffff"/>
+      <rect x="370" y="168" width="42" height="162" fill="#e9dcd5"/>
+      <path d="M220 176 L324 96 L428 176Z" fill="#33201c"/><path d="M324 96 L428 176 L396 176Z" fill="#22140f"/>
+      <rect x="258" y="196" width="38" height="40" fill="url(#gl)"/><rect x="352" y="196" width="38" height="40" fill="url(#gl)"/>
+      <rect x="258" y="254" width="38" height="36" fill="url(#gl)"/>
+      <rect x="320" y="260" width="40" height="70" fill="#7cc6fe"/><rect x="320" y="260" width="40" height="70" fill="none" stroke="#2c5f86" stroke-width="3"/>
+      <rect x="296" y="122" width="22" height="30" fill="#fbf3ee"/>
+    </g>
+    <!-- house 3 -->
+    <g>
+      <rect x="452" y="214" width="146" height="116" fill="#fbf3ee"/>
+      <rect x="560" y="214" width="38" height="116" fill="#e5d3ca"/>
+      <path d="M440 220 L525 160 L610 220Z" fill="#4a2a24"/><path d="M525 160 L610 220 L584 220Z" fill="#33201c"/>
+      <rect x="472" y="238" width="30" height="30" fill="url(#gl)"/><rect x="548" y="238" width="30" height="30" fill="url(#gl)"/>
+      <rect x="508" y="276" width="32" height="54" fill="#a93a28"/>
+    </g>
+    <rect x="0" y="330" width="640" height="70" fill="#3a2421"/>
+    <path d="M0 362 H640" stroke="#f0a77f" stroke-width="4" stroke-dasharray="30 22"/>
+    <ellipse cx="119" cy="332" rx="96" ry="6" fill="#00000033"/><ellipse cx="324" cy="332" rx="112" ry="6" fill="#00000033"/><ellipse cx="525" cy="332" rx="92" ry="6" fill="#00000033"/>
+    <g fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="15"><text x="88" y="318">Home 1</text><text x="244" y="318">Home 2</text><text x="462" y="318">Home 3</text></g>
+  </svg>
+</div></header>
+
+<section class="band" id="homes"><div class="wrap">
+  <h2>The homes</h2>
+  <p>Each home is cleaned, inspected and repaired before a new tenant moves in. Tap a home to see everything about it: size, utilities, schools, transit, shopping and more.</p>
+  <div class="filters" id="filters" role="group" aria-label="Show homes">
+    <button data-f="all" aria-pressed="true">All homes</button><button data-f="available" aria-pressed="false">Available now</button><button data-f="soon" aria-pressed="false">Coming soon</button><button data-f="rented" aria-pressed="false">Rented</button>
+  </div>
+  <div class="grid" id="props"></div>
+  <p class="note">Addresses, rents, sizes and availability shown here are sample details until the real ones are filled in.</p>
+</div></section>
+
+<section class="band" id="how" style="background:var(--card)"><div class="wrap">
+  <h2>How renting works</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band apply" id="apply"><div class="wrap">
+  <div>
+    <h2>Apply for a rental</h2>
+    <p>The application takes about five minutes. Our team reviews every one and replies within two business days.</p>
+    <ul>
+      <li>Have proof of income ready, such as recent pay stubs or an offer letter</li>
+      <li>List everyone over 18 who will live in the home</li>
+      <li>Say which home you want, or pick "any"</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Rental application</h3>
+    <p id="formnote">Opens our rental application (Google Form) in a new tab.</p>
+    <a class="btn solid js-form" id="formbtn" href="#apply" target="_blank" rel="noopener">Start application</a>
+  </div>
+</div></section>
+
+<section class="band repair" id="repair"><div class="wrap">
+  <h2>Request a repair</h2>
+  <p>Current tenants: fill this out and it goes straight to the landlord and gets logged, so nothing gets lost. You'll hear back within 24 hours.</p>
+  <div class="emerg"><b>Emergency? Don't use the form.</b> If you smell gas, leave the home and call 911 and the gas company. For fire, call 911. For flooding, shut off the main water valve if you can, then call <a href="tel:+15555550142">(555) 555-0142</a> right away.</div>
+  <form id="rform" class="rform" novalidate><p class="note" id="r-status">Loading the repair form…</p></form>
+  <div id="r-done" class="rdone" hidden tabindex="-1"><h3>Thanks, your request is in.</h3><p>The landlord has it and will reach out within 24 hours. If you gave an email, a confirmation is on its way.</p><button class="btn solid" type="button" id="r-again">Send another request</button></div>
+  <p class="note">Trouble with this form? <a id="r-fallback" href="#" target="_blank" rel="noopener">Open it on Google Forms instead</a>.</p>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap two">
+  <div><h2>Questions renters ask</h2><p>Anything not covered here, call or text us.</p></div>
+  <div id="faqs"></div>
+    <div class="warn"><b>Watch out for rental scams.</b> We never ask for a wire transfer, gift cards or a deposit before you've seen the home and signed a lease. If you see one of our homes listed somewhere else for less, it's a scam. Call us to check.</div>
+</div></section>
+
+<section class="band contact" id="contact" style="background:var(--card)"><div class="wrap two">
+  <div><h2>Contact us</h2><p>Questions about a home, a showing or your lease? Call or text. Current tenants can use the <a href="#repair">repair request form</a>, or call any time for an emergency.</p></div>
+  <div>
+    <dl>
+      <dt>Phone</dt><dd><a href="tel:+15555550142">(555) 555-0142</a></dd>
+      <dt>Email</dt><dd><a href="mailto:rentals@example.com">rentals@example.com</a></dd>
+      <dt>Office hours</dt><dd>Mon–Sat, 9am–7pm</dd><dt>Repairs</dt><dd>Emergency line answered 24/7</dd>
+      <dt>Emergencies</dt><dd>Fire, gas or flooding: call 911 first, then us</dd>
+    </dl>
+    <p class="note">Phone number and email are samples until the real ones are added.</p>
+  </div>
+</div></section>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><span class="badge" id="dbadge"></span><h2 id="dt" style="margin:8px 0 0"></h2><p id="daddr"></p></div><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="dbody"></div></dialog>
+
+<footer class="band"><div class="wrap"><span>© <span id="yr"></span> Brandon's Rentals</span><span>Equal housing opportunity. Every applicant is reviewed on the same criteria.</span></div></footer>
+
+<script>
+{
+// Paste the real Google Form link here:
+const FORM_URL = "";
+
+// ===== EDIT EACH HOME HERE =====
+// status: "available", "soon" (coming soon) or "rented"
+// photos: file names of photos added to the site, e.g. ["home1-front.jpg"]
+const homes = [
+  {id:"home-1", name:"Home 1", addr:"123 Maple Street", status:"available", availDate:"Now",
+   rent:"$1,650", deposit:"$1,650", beds:3, baths:2, sqft:"1,450", yearBuilt:"1998", type:"Single-family house", c:"#fbf3ee",
+   about:"Bright three-bedroom on a quiet street with a fenced backyard, updated kitchen and a big living room.",
+   utilities:{included:["Water","Trash"], tenantPays:["Electric","Gas","Internet"]},
+   appliances:["Refrigerator","Stove/oven","Dishwasher","Microwave"],
+   laundry:"Washer and dryer in unit", parking:"Driveway, 2 cars", climate:"Central AC, gas furnace",
+   pets:"Cats and small dogs considered, $300 pet deposit", lease:"12 months", extras:["Fenced yard","Storage shed"],
+   schools:["Lincoln Elementary, 0.6 mi","Roosevelt Middle, 1.2 mi","Central High, 2.0 mi"],
+   transit:["Bus stop (Route 12), 3 min walk","Highway on-ramp, 5 min drive"],
+   shopping:["Grocery store, 0.8 mi","Pharmacy, 0.9 mi","Shopping center, 2.5 mi"],
+   photos:[]},
+  {id:"home-2", name:"Home 2", addr:"456 Oak Avenue", status:"soon", availDate:"Feb 1",
+   rent:"$2,100", deposit:"$2,100", beds:4, baths:2.5, sqft:"1,980", yearBuilt:"2006", type:"Two-story house", c:"#ffffff",
+   about:"Roomy four-bedroom with an attached garage, open kitchen and a primary suite upstairs.",
+   utilities:{included:["Water","Trash","Lawn care"], tenantPays:["Electric","Gas","Internet"]},
+   appliances:["Refrigerator","Stove/oven","Dishwasher","Microwave","Garbage disposal"],
+   laundry:"Laundry room with washer and dryer hookups", parking:"Attached 2-car garage", climate:"Central AC, forced-air heat",
+   pets:"Dogs considered, $400 pet deposit", lease:"12 months", extras:["Garage","Back patio"],
+   schools:["Oakwood Elementary, 0.4 mi","Jefferson Middle, 1.5 mi","Central High, 1.8 mi"],
+   transit:["Bus stop (Route 4), 6 min walk","Train station, 10 min drive"],
+   shopping:["Grocery store, 1.1 mi","Coffee shop, 0.5 mi","Shopping mall, 3 mi"],
+   photos:[]},
+  {id:"home-3", name:"Home 3", addr:"789 Pine Court", status:"rented", availDate:"Join the waitlist",
+   rent:"$1,250", deposit:"$1,250", beds:2, baths:1, sqft:"980", yearBuilt:"1985", type:"Duplex unit", c:"#fbf3ee",
+   about:"Cozy two-bedroom with a private entrance, close to shops and the bus line.",
+   utilities:{included:["Water","Sewer","Trash"], tenantPays:["Electric","Internet"]},
+   appliances:["Refrigerator","Stove/oven"],
+   laundry:"Shared laundry on site", parking:"1 assigned space plus street parking", climate:"Window AC, electric baseboard heat",
+   pets:"Cats considered, no dogs", lease:"12 months (6 months possible)", extras:["Private entrance"],
+   schools:["Lincoln Elementary, 1.0 mi","Roosevelt Middle, 0.7 mi","Central High, 1.4 mi"],
+   transit:["Bus stop (Route 12), 2 min walk"],
+   shopping:["Grocery store, 0.3 mi","Laundromat, 0.2 mi","Restaurants, 0.4 mi"],
+   photos:[]}
+];
+const ST = {available:["Available","b-available"], soon:["Coming soon","b-soon"], rented:["Rented","b-rented"]};
+const steps = [
+  ["Pick a home","Look over the three homes above and note the one that fits."],
+  ["Fill out the form","Apply online. One application, reviewed by our team."],
+  ["Tour and talk","We'll call to set up a walk-through and answer your questions."],
+  ["Sign and move in","Sign the lease, pay the deposit and first month, get your keys."]
+];
+const faqs = [
+  ["Is there an application fee?","Any fee is listed on the home's page and explained before you pay anything."],
+  ["Are pets allowed?","Depends on the home. Mention your pets on the application and he'll tell you which homes work."],
+  ["How long is the lease?","Usually 12 months. Shorter terms can sometimes be arranged."],
+  ["Who handles repairs?","We do. Call or text with the address and what's wrong, and expect a response within 24 hours. Emergencies are answered around the clock."],
+  ["When do I get my deposit back?","After move-out we walk through the home and return your deposit, minus any itemized repairs, within the time your state requires."],
+  ["What do I need to qualify?","Steady income, good rental history and references. Everything is reviewed the same way for every applicant."]
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pic = h => `<svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#f0a77f"/><path d="M0 110 Q160 80 320 104 V150 H0Z" fill="#c9573f"/><rect x="100" y="62" width="120" height="78" fill="${h.c}"/><path d="M88 66 L160 20 L232 66Z" fill="#4a2a24"/><rect x="116" y="80" width="24" height="24" fill="#ffd27a"/><rect x="180" y="80" width="24" height="24" fill="#ffd27a"/><rect x="146" y="102" width="28" height="38" fill="#a93a28"/><rect x="0" y="140" width="320" height="10" fill="#3a2421"/></svg>`;
+const badge = h => `<span class="badge ${ST[h.status][1]}">${ST[h.status][0]}${h.status==='rented'?'':' · '+esc(h.availDate)}</span>`;
+document.getElementById('props').innerHTML = homes.map(h => `<article class="prop" data-id="${esc(h.id)}">${pic(h)}<div class="in">${badge(h)}<h3>${esc(h.name)}</h3><div class="addr">${esc(h.addr)}</div><div class="rent">${esc(h.rent)} <small>/ month</small></div><div class="tags"><span>${h.beds} bed</span><span>${h.baths} bath</span><span>${esc(h.sqft)} sq ft</span></div><div class="acts2"><a class="btn solid" href="#${esc(h.id)}">See full listing</a></div></div></article>`).join('');
+const list = a => `<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const dlg = document.getElementById('dlg');
+function openHome(h){
+  document.getElementById('dbadge').outerHTML = badge(h).replace('class="badge','id="dbadge" class="badge');
+  document.getElementById('dt').textContent = h.name;
+  document.getElementById('daddr').textContent = h.addr + ' · ' + h.type;
+  const photos = h.photos.length ? h.photos.map(f=>`<div><img src="${esc(f)}" alt="Photo of ${esc(h.name)}"></div>`).join('') : `<div>${pic(h)}</div>`;
+  const apply = h.status==='rented' ? 'Join the waitlist' : 'Apply for this home';
+  document.getElementById('dbody').innerHTML = `<div class="gal">${photos}</div>${h.photos.length?'':'<p class="note">Photos coming soon.</p>'}
+  <div class="kf"><div><strong>${esc(h.rent)}</strong>per month</div><div><strong>${esc(h.deposit)}</strong>deposit</div><div><strong>${h.beds} / ${h.baths}</strong>beds / baths</div><div><strong>${esc(h.sqft)}</strong>sq ft</div><div><strong>${esc(h.availDate)}</strong>available</div></div>
+  <p>${esc(h.about)}</p>
+  <div class="sec">
+    <div><h4>Utilities included</h4>${list(h.utilities.included)}</div>
+    <div><h4>Tenant pays</h4>${list(h.utilities.tenantPays)}</div>
+    <div><h4>Appliances</h4>${list(h.appliances)}</div>
+    <div><h4>Home details</h4>${list(['Laundry: '+h.laundry,'Parking: '+h.parking,'Heating and cooling: '+h.climate,'Built: '+h.yearBuilt,...h.extras])}</div>
+    <div><h4>Pets and lease</h4>${list(['Pets: '+h.pets,'Lease: '+h.lease])}</div>
+    <div><h4>Nearby schools</h4>${list(h.schools)}</div>
+    <div><h4>Transit</h4>${list(h.transit)}</div>
+    <div><h4>Shopping</h4>${list(h.shopping)}</div>
+  </div>
+  <p class="note">These details are samples until the real ones are filled in. School distances are approximate; check district boundaries with the school district.</p>
+  <div class="dfoot"><a class="btn solid js-form" href="#apply">${apply}</a><a class="btn out" href="#contact" id="dcontact">Ask us a question</a></div>`;
+  wireForm(document.getElementById('dbody'));
+  if (!dlg.open) dlg.showModal();
+}
+function route(){
+  const h = homes.find(x => '#'+x.id === location.hash);
+  if (h) openHome(h); else if (dlg.open) dlg.close();
+}
+const back = () => { if (homes.some(x => '#'+x.id === location.hash)) history.replaceState(null,'',location.pathname+location.search+'#homes'); };
+dlg.addEventListener('close', back);
+document.getElementById('dx').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); else if (e.target.closest('a[href^="#"]')) dlg.close(); });
+document.getElementById('props').addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.prop'); if (c) location.hash = c.dataset.id; });
+addEventListener('hashchange', route);
+// ===== Repair requests =====
+// The form below is drawn live from the Google Form, using the "form reader"
+// web app in the Repair log's Apps Script. Edit the Google Form and this
+// page follows on its own (within about 5 minutes).
+const REPAIR_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSexdAoUL87HmuHnAQLa_MY4wdikNYXkweq0xq58SJeI2FsKRw/viewform";
+const FORM_READER_URL = "https://script.google.com/macros/s/AKfycbxBjLxoFuxEwaQCDsztIIReANT9X0FBW-5e8TJhe-2RY30JfNoodoFC_g8VT0zO-nwC/exec";
+{
+  const rf = document.getElementById('rform'), done = document.getElementById('r-done');
+  document.getElementById('r-fallback').href = REPAIR_FORM_URL;
+  let spec = null;
+  const fallback = msg => { rf.innerHTML = `<p>${esc(msg)}</p><a class="btn solid" href="${esc(REPAIR_FORM_URL)}" target="_blank" rel="noopener">Open the repair request form</a>`; };
+  const inputType = t => /e-?mail/i.test(t) ? 'email' : /phone/i.test(t) ? 'tel' : 'text';
+  const field = (q, i) => {
+    const id = 'q' + i, star = q.required ? ' <span class="req" aria-hidden="true">*</span>' : '';
+    const help = q.help ? `<p class="help" id="${id}-h">${esc(q.help)}</p>` : '';
+    const desc = q.help ? ` aria-describedby="${id}-h"` : '';
+    if (q.type === 'section') return `<h3>${esc(q.title)}</h3>${help}`;
+    if (q.type === 'text') return `<div class="q" data-i="${i}"><label class="t" for="${id}">${esc(q.title)}${star}</label>${help}<input id="${id}" type="${inputType(q.title)}"${desc}${q.required?' required':''} autocomplete="${/name/i.test(q.title)?'name':/phone/i.test(q.title)?'tel':/e-?mail/i.test(q.title)?'email':'off'}"><span class="err" hidden></span></div>`;
+    if (q.type === 'paragraph') return `<div class="q" data-i="${i}"><label class="t" for="${id}">${esc(q.title)}${star}</label>${help}<textarea id="${id}"${desc}${q.required?' required':''}></textarea><span class="err" hidden></span></div>`;
+    if (q.type === 'select') return `<div class="q" data-i="${i}"><label class="t" for="${id}">${esc(q.title)}${star}</label>${help}<select id="${id}"${desc}><option value="">Choose…</option>${q.choices.map(c=>`<option>${esc(c)}</option>`).join('')}</select><span class="err" hidden></span></div>`;
+    if (q.type === 'radio' || q.type === 'checkbox') {
+      const kind = q.type;
+      const opts = q.choices.map((c, j) => `<label><input type="${kind}" name="${id}" id="${id}-${j}" value="${esc(c)}"> ${esc(c)}</label>`).join('');
+      const other = q.other ? `<label><input type="${kind}" name="${id}" id="${id}-o" value="__other_option__"> Other</label>` : '';
+      const otherBox = q.other ? `<input type="text" class="other" id="${id}-ot" aria-label="${esc(q.title)}: other" placeholder="Other (type here)">` : '';
+      return `<fieldset class="q" data-i="${i}"><legend>${esc(q.title)}${star}</legend>${help}<div class="chips">${opts}${other}</div>${otherBox}<span class="err" hidden></span></fieldset>`;
+    }
+    return '';
+  };
+  const render = s => {
+    spec = s;
+    if (!s.accepting) return fallback("Online repair requests are paused right now. Please call or text us.");
+    if (s.items.some(q => q.type === 'unsupported')) return fallback("Tap below to open the repair request form.");
+    rf.innerHTML = s.items.map(field).join('') + `<div><button class="btn solid" type="submit" id="r-send">Send repair request</button> <span class="note" id="r-msg" role="status"></span></div>`;
+    rf.querySelectorAll('.other').forEach(o => o.addEventListener('input', () => { const box = o.closest('.q').querySelector('input[value="__other_option__"]'); if (o.value && box && !box.checked) box.checked = true; }));
+  };
+  const answers = () => {
+    const p = new URLSearchParams(), problems = [];
+    spec.items.forEach((q, i) => {
+      if (!q.entry) return;
+      const el = rf.querySelector(`[data-i="${i}"]`), err = el.querySelector('.err'), key = 'entry.' + q.entry;
+      let vals = [];
+      if (q.type === 'text' || q.type === 'paragraph' || q.type === 'select') { const v = el.querySelector('input,textarea,select').value.trim(); if (v) vals = [v]; }
+      else {
+        el.querySelectorAll('input:checked').forEach(b => vals.push(b.value));
+        const ot = el.querySelector('.other');
+        if (vals.includes('__other_option__')) { if (ot && ot.value.trim()) p.append(key + '.other_option_response', ot.value.trim()); else vals = vals.filter(v => v !== '__other_option__'); }
+      }
+      let msg = '';
+      if (q.required && !vals.length) msg = 'Please answer this one.';
+      else if (vals.length && q.type === 'text' && /e-?mail/i.test(q.title) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(vals[0])) msg = 'That email doesn\'t look right.';
+      el.classList.toggle('bad', !!msg); err.hidden = !msg; err.textContent = msg;
+      if (msg) problems.push(el);
+      vals.forEach(v => p.append(key, v));
+    });
+    return { p, problems };
+  };
+  rf.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!spec) return;
+    const { p, problems } = answers();
+    const msg = document.getElementById('r-msg'), btn = document.getElementById('r-send');
+    if (problems.length) { msg.textContent = 'A few answers are missing.'; problems[0].scrollIntoView({ block: 'center' }); (problems[0].querySelector('input,textarea,select') || problems[0]).focus({ preventScroll: true }); return; }
+    btn.disabled = true; msg.textContent = 'Sending…';
+    try {
+      await fetch(spec.action, { method: 'POST', mode: 'no-cors', body: p });
+      rf.hidden = true; done.hidden = false; done.focus();
+    } catch (err) {
+      msg.textContent = "Couldn't send. Check your connection, or use the Google Forms link below.";
+    } finally { btn.disabled = false; }
+  });
+  document.getElementById('r-again').addEventListener('click', () => { render(spec); rf.hidden = false; done.hidden = true; });
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 10000);
+  fetch(FORM_READER_URL, { signal: ctl.signal }).then(r => r.json()).then(render)
+    .catch(() => fallback("Tap below to open the repair request form."))
+    .finally(() => clearTimeout(timer));
+}
+const filt = document.getElementById('filters');
+filt.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const x of filt.children) x.setAttribute('aria-pressed', x === b);
+  for (const c of document.querySelectorAll('.prop')) { const h = homes.find(x => x.id === c.dataset.id); c.hidden = b.dataset.f !== 'all' && h.status !== b.dataset.f; }
+});
+document.getElementById('steps').innerHTML = steps.map(s => `<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('');
+document.getElementById('faqs').innerHTML = faqs.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+document.getElementById('yr').textContent = new Date().getFullYear();
+function wireForm(root){ if (FORM_URL) for (const a of root.querySelectorAll('.js-form')) { a.href = FORM_URL; a.target = '_blank'; a.rel = 'noopener'; } }
+wireForm(document);
+if (!FORM_URL) {
+  document.getElementById('formnote').textContent = "The Google Form link hasn't been added yet. Check back soon or give us a call.";
+  const b = document.getElementById('formbtn'); b.removeAttribute('target'); b.href = '#contact'; b.textContent = 'Contact us instead';
+}
+route();
+}
+</script>
+
+</body>
+</html>
