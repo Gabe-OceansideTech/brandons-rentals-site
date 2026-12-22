@@ -79,6 +79,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .out{border:2px solid var(--brick);color:var(--brick);background:transparent}
 .badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800;color:#fff;align-self:flex-start}
 .b-available{background:#1f7a4a}.b-soon{background:#c47a0a}.b-rented{background:#6b605e}
+.prop.rented{cursor:default;background:#ece8e7}.prop.rented:hover h3{text-decoration:none}
+.prop.rented svg{filter:grayscale(1);opacity:.55}
+.prop.rented .in>:not(.acts2):not(.badge){opacity:.55}
+.tags .wl{background:#2c5f86;border-color:#2c5f86;color:#fff}
+.waitlist{background:#e8f0f7}
+.btn.ghost-dark{border:2px solid var(--ink);color:var(--ink);background:transparent}
 dialog{border:0;padding:0;border-radius:18px;width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#000a}
 .dh{background:var(--brick);color:#fff;padding:22px clamp(18px,3vw,32px);display:flex;gap:16px;align-items:flex-start}
@@ -182,7 +188,7 @@ dialog::backdrop{background:#000a}
     <rect x="0" y="330" width="640" height="70" fill="#3a2421"/>
     <path d="M0 362 H640" stroke="#f0a77f" stroke-width="4" stroke-dasharray="30 22"/>
     <ellipse cx="119" cy="332" rx="96" ry="6" fill="#00000033"/><ellipse cx="324" cy="332" rx="112" ry="6" fill="#00000033"/><ellipse cx="525" cy="332" rx="92" ry="6" fill="#00000033"/>
-    <g fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="15"><text x="102" y="318">228</text><text x="308" y="318">266</text><text x="510" y="318">281</text></g>
+    <g fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="15"><text x="119" y="318" text-anchor="middle">Residence 1</text><text x="324" y="318" text-anchor="middle">Residence 2</text><text x="525" y="318" text-anchor="middle">Residence 3</text></g>
   </svg>
 </div></header>
 
@@ -193,7 +199,7 @@ dialog::backdrop{background:#000a}
     <button data-f="all" aria-pressed="true">All homes</button><button data-f="available" aria-pressed="false">Available now</button><button data-f="soon" aria-pressed="false">Coming soon</button><button data-f="rented" aria-pressed="false">Rented</button>
   </div>
   <div class="grid" id="props"></div>
-  <p class="note">All three homes are townhouses on Green Blade Dr in Dover, Delaware. Showings are in the mornings.</p>
+  <p class="note">All three homes are townhouses in Dover, Delaware. Rented homes are grayed out, but you can join the waitlist to hear first when one opens up. Showings are in the mornings.</p>
 </div></section>
 
 <section class="band" id="how" style="background:var(--card)"><div class="wrap">
@@ -207,6 +213,14 @@ dialog::backdrop{background:#000a}
   <form id="aform" class="rform" novalidate><p class="note" id="a-status">Loading the application…</p></form>
   <div id="a-done" class="rdone" hidden tabindex="-1"><h3>Thanks, your application is in.</h3><p>We review every application and will reach out to qualified applicants. Questions? Call or text us.</p><button class="btn solid" type="button" id="a-again">Start another application</button></div>
   <p class="note fb">Trouble with this form? <a id="a-fallback" href="#" target="_blank" rel="noopener">Open the application on Google Forms instead</a>.</p>
+</div></section>
+
+<section class="band waitlist" id="waitlist"><div class="wrap">
+  <h2>Join the waitlist</h2>
+  <p>Want a home that's rented or coming soon? Get on the list. When it opens up, we reach out to people in the order they signed up. It takes about 30 seconds.</p>
+  <form id="wform" class="rform" novalidate><p class="note">Loading the waitlist form…</p></form>
+  <div id="w-done" class="rdone" hidden tabindex="-1"><h3>You're on the waitlist.</h3><p>We'll email you as soon as the home opens up. Questions? Call or text us.</p><button class="btn solid" type="button" id="w-again">Add someone else</button></div>
+  <p class="note">Trouble with this form? <a id="w-fallback" href="#" target="_blank" rel="noopener">Open it on Google Forms instead</a>.</p>
 </div></section>
 
 <section class="band repair" id="repair"><div class="wrap">
@@ -250,7 +264,7 @@ const FORM_URL = "";
 // status: "available", "soon" (coming soon) or "rented"
 // photos: file names of photos added to the site, e.g. ["home1-front.jpg"]
 const homes = [
-  {id:"home-228", name:"228 Green Blade", addr:"228 Green Blade Dr, Dover, DE 19904", status:"rented", availDate:"Join the waitlist",
+  {id:"home-1", name:"Dover Residence 1", addr:"228 Green Blade Dr, Dover, DE 19904", status:"rented", availDate:"Join the waitlist",
    rent:"$1,700", deposit:"$1,700", beds:2, baths:1.5, sqft:"1,120", yearBuilt:"1983", type:"Two-story townhouse", c:"#fbf3ee",
    about:"Two-bedroom townhouse with fresh paint, new carpet and a back deck. Two stories plus an unfinished basement for storage.",
    utilities:{included:[], tenantPays:["Electric","Gas","Water and sewer","Trash","Internet and cable"]},
@@ -261,7 +275,7 @@ const homes = [
    extras:["Back deck","New carpet and fresh paint","Unfinished basement for storage","Ceiling fans","Walk-in closet","Smart thermostat","Smoke and CO detectors, deadbolts","Wired for cable or fiber internet","Smoking outside only","No HOA"],
    schools:[], transit:[], shopping:[],
    photos:[]},
-  {id:"home-266", name:"266 Green Blade", addr:"266 Green Blade Dr, Dover, DE 19904", status:"rented", availDate:"Join the waitlist",
+  {id:"home-2", name:"Dover Residence 2", addr:"266 Green Blade Dr, Dover, DE 19904", status:"rented", availDate:"Join the waitlist",
    rent:"$1,700", deposit:"$1,700", beds:2, baths:1.5, sqft:"1,120", yearBuilt:"1983", type:"Two-story townhouse", c:"#ffffff",
    about:"Two-bedroom townhouse with new LVP flooring, fresh paint and a back deck. Two stories plus an unfinished basement.",
    utilities:{included:[], tenantPays:["Electric","Gas","Water and sewer","Trash","Internet and cable"]},
@@ -272,9 +286,9 @@ const homes = [
    extras:["Back deck","New LVP flooring and fresh paint","Unfinished basement","Blinds","Ceiling fans","Walk-in closet","Smart thermostat","Outdoor lighting","Smoke and CO detectors, deadbolts","Wired for cable or fiber internet","Smoking outside only","No HOA"],
    schools:[], transit:[], shopping:[],
    photos:[]},
-  {id:"home-281", name:"281 Green Blade", addr:"281 Green Blade Dr, Dover, DE 19904", status:"soon", availDate:"After renovation",
+  {id:"home-3", name:"Dover Residence 3", addr:"281 Green Blade Dr, Dover, DE 19904", status:"soon", availDate:"After renovation",
    rent:"$1,900", deposit:"$1,900", beds:3, baths:2.5, sqft:"1,200", yearBuilt:"1983", type:"End-unit townhouse", c:"#fbf3ee",
-   about:"Three-bedroom end-unit townhouse with a sun room, a fenced back yard and a shed. Two stories plus an unfinished basement for storage. This home is being renovated now, and the move-in date will be announced once the work is finished. Apply today to be first in line.",
+   about:"Three-bedroom end-unit townhouse with a sun room, a fenced back yard and a shed. Two stories plus an unfinished basement for storage. This home is being renovated now, and the move-in date will be announced once the work is finished. Join the waitlist to be first in line.",
    utilities:{included:[], tenantPays:["Electric","Gas","Water and sewer","Trash","Internet and cable"]},
    appliances:["Refrigerator","Stove and oven","Dishwasher","Microwave","Washer","Dryer"],
    laundry:"Washer and dryer in the home", climate:"Central AC, forced-air heat",
@@ -301,16 +315,27 @@ const faqs = [
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic = h => `<svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#f0a77f"/><path d="M0 110 Q160 80 320 104 V150 H0Z" fill="#c9573f"/><rect x="100" y="62" width="120" height="78" fill="${h.c}"/><path d="M88 66 L160 20 L232 66Z" fill="#4a2a24"/><rect x="116" y="80" width="24" height="24" fill="#ffd27a"/><rect x="180" y="80" width="24" height="24" fill="#ffd27a"/><rect x="146" y="102" width="28" height="38" fill="#a93a28"/><rect x="0" y="140" width="320" height="10" fill="#3a2421"/></svg>`;
+const where = h => h.status==='rented' ? 'Dover, DE' : h.addr;
+const WAIT = {};
 const badge = h => `<span class="badge ${ST[h.status][1]}">${ST[h.status][0]}${h.status==='rented'?'':' · '+esc(h.availDate)}</span>`;
-document.getElementById('props').innerHTML = homes.map(h => `<article class="prop" data-id="${esc(h.id)}">${pic(h)}<div class="in">${badge(h)}<h3>${esc(h.name)}</h3><div class="addr">${esc(h.addr)}</div><div class="rent">${esc(h.rent)} <small>/ month</small></div><div class="tags"><span>${h.beds} bed</span><span>${h.baths} bath</span><span>${esc(h.sqft)} sq ft</span></div><div class="acts2"><a class="btn solid" href="#${esc(h.id)}">See full listing</a></div></div></article>`).join('');
+function drawCards(){
+  document.getElementById('props').innerHTML = homes.map(h => {
+    const rented = h.status==='rented', n = WAIT[h.name] || 0;
+    const btns = rented
+      ? `<a class="btn solid" href="#waitlist" data-wl="${esc(h.name)}">Join the waitlist</a>`
+      : `<a class="btn solid" href="#${esc(h.id)}">See full listing</a>${h.status==='soon'?`<a class="btn out" href="#waitlist" data-wl="${esc(h.name)}">Join the waitlist</a>`:''}`;
+    return `<article class="prop${rented?' rented':''}" data-id="${esc(h.id)}"${rented?' aria-disabled="true"':''}>${pic(h)}<div class="in">${badge(h)}<h3>${esc(h.name)}</h3><div class="addr">${esc(where(h))}</div><div class="rent">${esc(h.rent)} <small>/ month</small></div><div class="tags"><span>${h.beds} bed</span><span>${h.baths} bath</span><span>${esc(h.sqft)} sq ft</span>${n?`<span class="wl">${n} on the waitlist</span>`:''}</div><div class="acts2">${btns}</div></div></article>`;
+  }).join('');
+  try { applyFilter(); } catch (e) {}
+}
+drawCards();
 const list = a => `<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 const dlg = document.getElementById('dlg');
 function openHome(h){
   document.getElementById('dbadge').outerHTML = badge(h).replace('class="badge','id="dbadge" class="badge');
   document.getElementById('dt').textContent = h.name;
-  document.getElementById('daddr').textContent = h.addr + ' · ' + h.type;
+  document.getElementById('daddr').textContent = where(h) + ' · ' + h.type;
   const photos = h.photos.length ? h.photos.map(f=>`<div><img src="${esc(f)}" alt="Photo of ${esc(h.name)}"></div>`).join('') : `<div>${pic(h)}</div>`;
-  const apply = h.status==='rented' ? 'Join the waitlist' : 'Apply for this home';
   document.getElementById('dbody').innerHTML = `<div class="gal">${photos}</div>${h.photos.length?'':'<p class="note">Photos coming soon.</p>'}
   <div class="kf"><div><strong>${esc(h.rent)}</strong>per month</div><div><strong>${esc(h.deposit)}</strong>deposit</div><div><strong>${h.beds} / ${h.baths}</strong>beds / baths</div><div><strong>${esc(h.sqft)}</strong>sq ft</div><div><strong>${esc(h.availDate)}</strong>available</div></div>
   <p>${esc(h.about)}</p>
@@ -325,7 +350,7 @@ function openHome(h){
     ${h.shopping.length?`<div><h4>Shopping</h4>${list(h.shopping)}</div>`:''}
   </div>
   <p class="note">To qualify: credit check, background check, proof of income, references and renter’s insurance. Rent can be paid online or by Zelle, Venmo or Cash App.</p>
-  <div class="dfoot"><a class="btn solid js-form" href="#apply">${apply}</a><a class="btn out" href="#contact" id="dcontact">Ask us a question</a></div>`;
+  <div class="dfoot">${h.status==='available' ? '<a class="btn solid js-form" href="#apply">Apply for this home</a>' : `<a class="btn solid" href="#waitlist" data-wl="${esc(h.name)}">Join the waitlist</a>`}${h.status==='soon' ? '<a class="btn out js-form" href="#apply">Apply now</a>' : ''}<a class="btn out" href="#contact" id="dcontact">Ask us a question</a></div>`;
   wireForm(document.getElementById('dbody'));
   if (!dlg.open) dlg.showModal();
 }
@@ -337,7 +362,7 @@ const back = () => { if (homes.some(x => '#'+x.id === location.hash)) history.re
 dlg.addEventListener('close', back);
 document.getElementById('dx').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); else if (e.target.closest('a[href^="#"]')) dlg.close(); });
-document.getElementById('props').addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.prop'); if (c) location.hash = c.dataset.id; });
+document.getElementById('props').addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.prop'); if (c && !c.classList.contains('rented')) location.hash = c.dataset.id; });
 addEventListener('hashchange', route);
 // ===== Built-in forms (repair request + rental application) =====
 // Each form is drawn live from its Google Form through the "form reader" web app
@@ -346,7 +371,8 @@ addEventListener('hashchange', route);
 const FORM_READER_URL = "https://script.google.com/macros/s/AKfycbxBjLxoFuxEwaQCDsztIIReANT9X0FBW-5e8TJhe-2RY30JfNoodoFC_g8VT0zO-nwC/exec";
 const SITE_FORMS = {
   repair: { url: "https://docs.google.com/forms/d/e/1FAIpQLSexdAoUL87HmuHnAQLa_MY4wdikNYXkweq0xq58SJeI2FsKRw/viewform", form: "rform", done: "r-done", again: "r-again", fallback: "r-fallback", send: "Send repair request", open: "Open the repair request form" },
-  apply:  { url: "https://docs.google.com/forms/d/e/1FAIpQLSdXxxXEvBpAoYFLr5hSfMYtsKD84LVtKFoUu-jRlH8TUhjKww/viewform", form: "aform", done: "a-done", again: "a-again", fallback: "a-fallback", send: "Submit application", open: "Open the rental application" }
+  apply:  { url: "https://docs.google.com/forms/d/e/1FAIpQLSdXxxXEvBpAoYFLr5hSfMYtsKD84LVtKFoUu-jRlH8TUhjKww/viewform", form: "aform", done: "a-done", again: "a-again", fallback: "a-fallback", send: "Submit application", open: "Open the rental application" },
+  waitlist: { url: "https://docs.google.com/forms/d/e/1FAIpQLSeUmwHIujqVANiadwlSGnOuy2JQCRL2CrpXqttEdt2ePRnFGA/viewform", form: "wform", done: "w-done", again: "w-again", fallback: "w-fallback", send: "Join the waitlist", open: "Open the waitlist form", onRender: () => pickHome() }
 };
 const REPAIR_FORM_URL = SITE_FORMS.repair.url;
 function mountForm(key) {
@@ -381,6 +407,7 @@ function mountForm(key) {
     if (s.items.some(q => q.type === 'unsupported')) return fallback("Tap below to open the form.");
     rf.innerHTML = s.items.map(field).join('') + `<div><button class="btn solid" type="submit">${esc(cfg.send)}</button> <span class="note msg" role="status"></span></div>`;
     rf.querySelectorAll('.other').forEach(o => o.addEventListener('input', () => { const box = o.closest('.q').querySelector('input[value="__other_option__"]'); if (o.value && box && !box.checked) box.checked = true; }));
+    if (cfg.onRender) cfg.onRender(rf);
   };
   const answers = () => {
     const p = new URLSearchParams(), problems = [];
@@ -426,13 +453,26 @@ function mountForm(key) {
     .finally(() => clearTimeout(timer));
 }
 mountForm('apply');
+mountForm('waitlist');
 mountForm('repair');
+// "Join the waitlist" buttons pre-pick their home on the waitlist form
+let wlHome = null;
+function pickHome(){ if (!wlHome) return; document.querySelectorAll('#wform input[type=checkbox]').forEach(b => { if (b.value === wlHome) b.checked = true; }); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-wl]'); if (a) { wlHome = a.dataset.wl; pickHome(); } });
+// How many people are waiting for each home
+fetch(FORM_READER_URL + '?counts=1').then(r => r.json()).then(d => {
+  const c = (d && d.counts) || {};
+  homes.forEach(h => { WAIT[h.name] = Object.keys(c).filter(k => k.indexOf(h.name) === 0).reduce((t, k) => t + c[k], 0); });
+  drawCards();
+}).catch(() => {});
 const filt = document.getElementById('filters');
 filt.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   for (const x of filt.children) x.setAttribute('aria-pressed', x === b);
-  for (const c of document.querySelectorAll('.prop')) { const h = homes.find(x => x.id === c.dataset.id); c.hidden = b.dataset.f !== 'all' && h.status !== b.dataset.f; }
+  applyFilter();
 });
+function applyFilter(){ const b = filt.querySelector('[aria-pressed=true]'); const f = b ? b.dataset.f : 'all';
+  for (const c of document.querySelectorAll('.prop')) { const h = homes.find(x => x.id === c.dataset.id); c.hidden = f !== 'all' && h.status !== f; } }
 document.getElementById('steps').innerHTML = steps.map(s => `<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('');
 document.getElementById('faqs').innerHTML = faqs.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 document.getElementById('yr').textContent = new Date().getFullYear();
