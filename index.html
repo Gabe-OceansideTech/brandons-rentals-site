@@ -79,6 +79,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .out{border:2px solid var(--brick);color:var(--brick);background:transparent}
 .badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800;color:#fff;align-self:flex-start}
 .b-available{background:#1f7a4a}.b-soon{background:#c47a0a}.b-rented{background:#6b605e}
+.prop[hidden]{display:none}
+.empty{grid-column:1/-1;background:var(--card);border-radius:14px;padding:22px}
 .prop.rented{cursor:default;background:#ece8e7}.prop.rented:hover h3{text-decoration:none}
 .prop.rented svg{filter:grayscale(1);opacity:.55}
 .prop.rented .in>:not(.acts2):not(.badge){opacity:.55}
@@ -472,7 +474,12 @@ filt.addEventListener('click', e => {
   applyFilter();
 });
 function applyFilter(){ const b = filt.querySelector('[aria-pressed=true]'); const f = b ? b.dataset.f : 'all';
-  for (const c of document.querySelectorAll('.prop')) { const h = homes.find(x => x.id === c.dataset.id); c.hidden = f !== 'all' && h.status !== f; } }
+  let shown = 0;
+  for (const c of document.querySelectorAll('.prop')) { const h = homes.find(x => x.id === c.dataset.id); c.hidden = f !== 'all' && h.status !== f; if (!c.hidden) shown++; }
+  let em = document.getElementById('props-empty');
+  if (!shown) { if (!em) { em = document.createElement('p'); em.id = 'props-empty'; em.className = 'empty'; document.getElementById('props').appendChild(em); }
+    em.innerHTML = 'No homes are ' + (f === 'available' ? 'available right now' : f === 'soon' ? 'coming soon right now' : 'rented right now') + '. <a href="#waitlist">Join the waitlist</a> and we\'ll let you know when one opens up.'; }
+  else if (em) em.remove(); }
 document.getElementById('steps').innerHTML = steps.map(s => `<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('');
 document.getElementById('faqs').innerHTML = faqs.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 document.getElementById('yr').textContent = new Date().getFullYear();
