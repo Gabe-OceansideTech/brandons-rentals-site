@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a repair · Garland Enterprises</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top"><div class="wrap"><span class="lease">Now leasing for 2027</span><a href="tel:+15555550142">(555) 555-0142</a><a href="repair.html">Request a repair</a><a href="index.html#contact">Tenant portal</a></div></div>
+<nav><div class="wrap"><b><a href="index.html" style="color:inherit;text-decoration:none">Garland Enterprises</a></b><div class="links"><a href="index.html#homes">Homes</a><a href="repair.html">Repairs</a><a href="index.html#how">How it works</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a><a class="go" href="index.html#apply">Apply</a></div></div></nav>
+
+<main>
+<section class="band repair" id="repair"><div class="wrap">
+  <a class="page-back" href="index.html">← Back to home</a>
+  <h2>Request a repair</h2>
+  <p>Current tenants: fill this out and it goes straight to the landlord and gets logged, so nothing gets lost. You'll hear back within 24 hours.</p>
+  <div class="emerg"><b>Emergency? Don't use the form.</b> If you smell gas, leave the home and call 911 and the gas company. For fire, call 911. For flooding, shut off the main water valve if you can, then call <a href="tel:+15555550142">(555) 555-0142</a> right away.</div>
+  <form id="rform" class="rform" novalidate><p class="note">Loading the repair form…</p></form>
+  <div id="r-done" class="rdone" hidden tabindex="-1"><h3>Thanks, your request is in.</h3><p>The landlord has it and will reach out within 24 hours. If you gave an email, a confirmation is on its way.</p><button class="btn solid" type="button" id="r-again">Send another request</button></div>
+  <p class="note">Trouble with this form? <a id="r-fallback" href="#" target="_blank" rel="noopener">Open it on Google Forms instead</a>.</p>
+</div></section>
+
+</main>
+
+<footer class="band"><div class="wrap"><span>© <span id="yr"></span> Garland Enterprises LLC</span><span>Equal housing opportunity. Every applicant is reviewed on the same criteria.</span></div></footer>
+
+<script src="forms.js"></script>
+<script>
+mountForm('repair');
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
