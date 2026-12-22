@@ -224,8 +224,8 @@ document.getElementById('dx').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); else if (e.target.closest('a[href^="#"]')) dlg.close(); });
 document.getElementById('props').addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.prop'); if (c && !c.classList.contains('rented')) location.hash = c.dataset.id; });
 addEventListener('hashchange', route);
-// ===== Built-in forms (repair request + rental application) =====
-// Each form is drawn live from its Google Form throe waitlist form
+// Forms are drawn by forms.js (shared with the waitlist and repair pages)
+mountForm('apply');
 // How many people are waiting for each home
 fetch(FORM_READER_URL + '?counts=1').then(r => r.json()).then(d => {
   const c = (d && d.counts) || {};
