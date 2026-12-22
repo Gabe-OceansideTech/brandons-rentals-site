@@ -182,7 +182,7 @@ dialog::backdrop{background:#000a}
     <rect x="0" y="330" width="640" height="70" fill="#3a2421"/>
     <path d="M0 362 H640" stroke="#f0a77f" stroke-width="4" stroke-dasharray="30 22"/>
     <ellipse cx="119" cy="332" rx="96" ry="6" fill="#00000033"/><ellipse cx="324" cy="332" rx="112" ry="6" fill="#00000033"/><ellipse cx="525" cy="332" rx="92" ry="6" fill="#00000033"/>
-    <g fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="15"><text x="88" y="318">Home 1</text><text x="244" y="318">Home 2</text><text x="462" y="318">Home 3</text></g>
+    <g fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="15"><text x="102" y="318">228</text><text x="308" y="318">266</text><text x="510" y="318">281</text></g>
   </svg>
 </div></header>
 
@@ -193,7 +193,7 @@ dialog::backdrop{background:#000a}
     <button data-f="all" aria-pressed="true">All homes</button><button data-f="available" aria-pressed="false">Available now</button><button data-f="soon" aria-pressed="false">Coming soon</button><button data-f="rented" aria-pressed="false">Rented</button>
   </div>
   <div class="grid" id="props"></div>
-  <p class="note">Addresses, rents, sizes and availability shown here are sample details until the real ones are filled in.</p>
+  <p class="note">All three homes are townhouses on Green Blade Dr in Dover, Delaware. Showings are in the mornings.</p>
 </div></section>
 
 <section class="band" id="how" style="background:var(--card)"><div class="wrap">
@@ -250,38 +250,38 @@ const FORM_URL = "";
 // status: "available", "soon" (coming soon) or "rented"
 // photos: file names of photos added to the site, e.g. ["home1-front.jpg"]
 const homes = [
-  {id:"home-1", name:"Home 1", addr:"123 Maple Street", status:"available", availDate:"Now",
-   rent:"$1,650", deposit:"$1,650", beds:3, baths:2, sqft:"1,450", yearBuilt:"1998", type:"Single-family house", c:"#fbf3ee",
-   about:"Bright three-bedroom on a quiet street with a fenced backyard, updated kitchen and a big living room.",
-   utilities:{included:["Water","Trash"], tenantPays:["Electric","Gas","Internet"]},
-   appliances:["Refrigerator","Stove/oven","Dishwasher","Microwave"],
-   laundry:"Washer and dryer in unit", parking:"Driveway, 2 cars", climate:"Central AC, gas furnace",
-   pets:"Cats and small dogs considered, $300 pet deposit", lease:"12 months", extras:["Fenced yard","Storage shed"],
-   schools:["Lincoln Elementary, 0.6 mi","Roosevelt Middle, 1.2 mi","Central High, 2.0 mi"],
-   transit:["Bus stop (Route 12), 3 min walk","Highway on-ramp, 5 min drive"],
-   shopping:["Grocery store, 0.8 mi","Pharmacy, 0.9 mi","Shopping center, 2.5 mi"],
+  {id:"home-228", name:"228 Green Blade", addr:"228 Green Blade Dr, Dover, DE 19904", status:"rented", availDate:"Join the waitlist",
+   rent:"$1,700", deposit:"$1,700", beds:2, baths:1.5, sqft:"1,120", yearBuilt:"1983", type:"Two-story townhouse", c:"#fbf3ee",
+   about:"Two-bedroom townhouse with fresh paint, new carpet and a back deck. Two stories plus an unfinished basement for storage.",
+   utilities:{included:[], tenantPays:["Electric","Gas","Water and sewer","Trash","Internet and cable"]},
+   appliances:["Refrigerator","Stove and oven","Dishwasher","Microwave","Washer","Dryer"],
+   laundry:"Washer and dryer in the home", climate:"Central AC, forced-air heat",
+   pets:"No pets", lease:"12 months, unfurnished",
+   parking:"Back driveway (1 car) plus street parking",
+   extras:["Back deck","New carpet and fresh paint","Unfinished basement for storage","Ceiling fans","Walk-in closet","Smart thermostat","Smoke and CO detectors, deadbolts","Wired for cable or fiber internet","Smoking outside only","No HOA"],
+   schools:[], transit:[], shopping:[],
    photos:[]},
-  {id:"home-2", name:"Home 2", addr:"456 Oak Avenue", status:"soon", availDate:"Feb 1",
-   rent:"$2,100", deposit:"$2,100", beds:4, baths:2.5, sqft:"1,980", yearBuilt:"2006", type:"Two-story house", c:"#ffffff",
-   about:"Roomy four-bedroom with an attached garage, open kitchen and a primary suite upstairs.",
-   utilities:{included:["Water","Trash","Lawn care"], tenantPays:["Electric","Gas","Internet"]},
-   appliances:["Refrigerator","Stove/oven","Dishwasher","Microwave","Garbage disposal"],
-   laundry:"Laundry room with washer and dryer hookups", parking:"Attached 2-car garage", climate:"Central AC, forced-air heat",
-   pets:"Dogs considered, $400 pet deposit", lease:"12 months", extras:["Garage","Back patio"],
-   schools:["Oakwood Elementary, 0.4 mi","Jefferson Middle, 1.5 mi","Central High, 1.8 mi"],
-   transit:["Bus stop (Route 4), 6 min walk","Train station, 10 min drive"],
-   shopping:["Grocery store, 1.1 mi","Coffee shop, 0.5 mi","Shopping mall, 3 mi"],
+  {id:"home-266", name:"266 Green Blade", addr:"266 Green Blade Dr, Dover, DE 19904", status:"rented", availDate:"Join the waitlist",
+   rent:"$1,700", deposit:"$1,700", beds:2, baths:1.5, sqft:"1,120", yearBuilt:"1983", type:"Two-story townhouse", c:"#ffffff",
+   about:"Two-bedroom townhouse with new LVP flooring, fresh paint and a back deck. Two stories plus an unfinished basement.",
+   utilities:{included:[], tenantPays:["Electric","Gas","Water and sewer","Trash","Internet and cable"]},
+   appliances:["Refrigerator","Stove and oven","Dishwasher","Microwave","Washer","Dryer"],
+   laundry:"Washer and dryer in the home", climate:"Central AC, forced-air heat",
+   pets:"No pets", lease:"12 months, unfurnished",
+   parking:"Driveway (1 car) plus street parking",
+   extras:["Back deck","New LVP flooring and fresh paint","Unfinished basement","Blinds","Ceiling fans","Walk-in closet","Smart thermostat","Outdoor lighting","Smoke and CO detectors, deadbolts","Wired for cable or fiber internet","Smoking outside only","No HOA"],
+   schools:[], transit:[], shopping:[],
    photos:[]},
-  {id:"home-3", name:"Home 3", addr:"789 Pine Court", status:"rented", availDate:"Join the waitlist",
-   rent:"$1,250", deposit:"$1,250", beds:2, baths:1, sqft:"980", yearBuilt:"1985", type:"Duplex unit", c:"#fbf3ee",
-   about:"Cozy two-bedroom with a private entrance, close to shops and the bus line.",
-   utilities:{included:["Water","Sewer","Trash"], tenantPays:["Electric","Internet"]},
-   appliances:["Refrigerator","Stove/oven"],
-   laundry:"Shared laundry on site", parking:"1 assigned space plus street parking", climate:"Window AC, electric baseboard heat",
-   pets:"Cats considered, no dogs", lease:"12 months (6 months possible)", extras:["Private entrance"],
-   schools:["Lincoln Elementary, 1.0 mi","Roosevelt Middle, 0.7 mi","Central High, 1.4 mi"],
-   transit:["Bus stop (Route 12), 2 min walk"],
-   shopping:["Grocery store, 0.3 mi","Laundromat, 0.2 mi","Restaurants, 0.4 mi"],
+  {id:"home-281", name:"281 Green Blade", addr:"281 Green Blade Dr, Dover, DE 19904", status:"soon", availDate:"Date TBA",
+   rent:"$1,900", deposit:"$1,900", beds:3, baths:2.5, sqft:"1,200", yearBuilt:"1983", type:"End-unit townhouse", c:"#fbf3ee",
+   about:"Three-bedroom end-unit townhouse with a sun room, a fenced back yard and a shed. Two stories plus an unfinished basement for storage.",
+   utilities:{included:[], tenantPays:["Electric","Gas","Water and sewer","Trash","Internet and cable"]},
+   appliances:["Refrigerator","Stove and oven","Dishwasher","Microwave","Washer","Dryer"],
+   laundry:"Washer and dryer in the home", climate:"Central AC, forced-air heat",
+   pets:"No pets", lease:"12 months, unfurnished",
+   parking:"Driveway (1 car) plus street parking",
+   extras:["End unit","Sun room","Fenced back yard","Shed and basement storage","Carpet","Ceiling fans","Walk-in closet","Smart thermostat","Smoke and CO detectors, deadbolts","Wired for cable or fiber internet","Smoking outside only","No HOA"],
+   schools:[], transit:[], shopping:[],
    photos:[]}
 ];
 const ST = {available:["Available","b-available"], soon:["Coming soon","b-soon"], rented:["Rented","b-rented"]};
@@ -293,11 +293,11 @@ const steps = [
 ];
 const faqs = [
   ["Is there an application fee?","Any fee is listed on the home's page and explained before you pay anything."],
-  ["Are pets allowed?","Depends on the home. Mention your pets on the application and he'll tell you which homes work."],
+  ["Are pets allowed?","Not right now. Our current homes are no-pet homes."],
   ["How long is the lease?","Usually 12 months. Shorter terms can sometimes be arranged."],
   ["Who handles repairs?","We do. Call or text with the address and what's wrong, and expect a response within 24 hours. Emergencies are answered around the clock."],
   ["When do I get my deposit back?","After move-out we walk through the home and return your deposit, minus any itemized repairs, within the time your state requires."],
-  ["What do I need to qualify?","Steady income, good rental history and references. Everything is reviewed the same way for every applicant."]
+  ["What do I need to qualify?","A credit check, background check, proof of income, references and renter’s insurance. Everything is reviewed the same way for every applicant."]
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic = h => `<svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#f0a77f"/><path d="M0 110 Q160 80 320 104 V150 H0Z" fill="#c9573f"/><rect x="100" y="62" width="120" height="78" fill="${h.c}"/><path d="M88 66 L160 20 L232 66Z" fill="#4a2a24"/><rect x="116" y="80" width="24" height="24" fill="#ffd27a"/><rect x="180" y="80" width="24" height="24" fill="#ffd27a"/><rect x="146" y="102" width="28" height="38" fill="#a93a28"/><rect x="0" y="140" width="320" height="10" fill="#3a2421"/></svg>`;
@@ -315,16 +315,16 @@ function openHome(h){
   <div class="kf"><div><strong>${esc(h.rent)}</strong>per month</div><div><strong>${esc(h.deposit)}</strong>deposit</div><div><strong>${h.beds} / ${h.baths}</strong>beds / baths</div><div><strong>${esc(h.sqft)}</strong>sq ft</div><div><strong>${esc(h.availDate)}</strong>available</div></div>
   <p>${esc(h.about)}</p>
   <div class="sec">
-    <div><h4>Utilities included</h4>${list(h.utilities.included)}</div>
+    ${h.utilities.included.length?`<div><h4>Utilities included</h4>${list(h.utilities.included)}</div>`:''}
     <div><h4>Tenant pays</h4>${list(h.utilities.tenantPays)}</div>
     <div><h4>Appliances</h4>${list(h.appliances)}</div>
     <div><h4>Home details</h4>${list(['Laundry: '+h.laundry,'Parking: '+h.parking,'Heating and cooling: '+h.climate,'Built: '+h.yearBuilt,...h.extras])}</div>
     <div><h4>Pets and lease</h4>${list(['Pets: '+h.pets,'Lease: '+h.lease])}</div>
-    <div><h4>Nearby schools</h4>${list(h.schools)}</div>
-    <div><h4>Transit</h4>${list(h.transit)}</div>
-    <div><h4>Shopping</h4>${list(h.shopping)}</div>
+    ${h.schools.length?`<div><h4>Nearby schools</h4>${list(h.schools)}</div>`:''}
+    ${h.transit.length?`<div><h4>Transit</h4>${list(h.transit)}</div>`:''}
+    ${h.shopping.length?`<div><h4>Shopping</h4>${list(h.shopping)}</div>`:''}
   </div>
-  <p class="note">These details are samples until the real ones are filled in. School distances are approximate; check district boundaries with the school district.</p>
+  <p class="note">To qualify: credit check, background check, proof of income, references and renter’s insurance. Rent can be paid online or by Zelle, Venmo or Cash App.</p>
   <div class="dfoot"><a class="btn solid js-form" href="#apply">${apply}</a><a class="btn out" href="#contact" id="dcontact">Ask us a question</a></div>`;
   wireForm(document.getElementById('dbody'));
   if (!dlg.open) dlg.showModal();
