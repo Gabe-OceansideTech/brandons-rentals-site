@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brandon's Rentals</title>
-<meta name="claude:search" content="A small landlord company's website for a few rental homes. Visitors filter homes by availability, open a full listing with rent, size, utilities and features, read how renting works and the FAQ, apply through a rental application, and tenants can open a repair request form. Brick-red illustrated header with three houses and a dark top bar, like a local property management homepage.">
+<meta name="claude:search" content="A small landlord company's website for a few rental homes. Visitors filter homes by availability, open a full listing with rent, size, utilities and features, read how renting works and the FAQ, apply through a built-in rental application, and tenants can open a repair request form. Brick-red illustrated header with three houses and a dark top bar, like a local property management homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -126,6 +126,10 @@ dialog::backdrop{background:#000a}
 .rform h3{margin-top:8px;color:var(--brick)}
 .rdone{background:var(--bg);border-radius:16px;padding:28px;margin-top:20px;max-width:900px;border-left:6px solid #1f7a4a}
 .rdone h3{margin-bottom:8px}
+.apply .rform,.apply .rdone{color:var(--ink)}
+.apply .note.fb{color:#ffe9e4}.apply .note.fb a{color:#fff}
+.rform input[type=date]{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px Archivo,system-ui,sans-serif}
+.rform .bad input[type=date]{border-color:var(--brick)}
 </style>
 </head>
 <body>
@@ -198,27 +202,18 @@ dialog::backdrop{background:#000a}
 </div></section>
 
 <section class="band apply" id="apply"><div class="wrap">
-  <div>
-    <h2>Apply for a rental</h2>
-    <p>The application takes about five minutes. Our team reviews every one and replies within two business days.</p>
-    <ul>
-      <li>Have proof of income ready, such as recent pay stubs or an offer letter</li>
-      <li>List everyone over 18 who will live in the home</li>
-      <li>Say which home you want, or pick "any"</li>
-    </ul>
-  </div>
-  <div class="box">
-    <h3>Rental application</h3>
-    <p id="formnote">Opens our rental application (Google Form) in a new tab.</p>
-    <a class="btn solid js-form" id="formbtn" href="#apply" target="_blank" rel="noopener">Start application</a>
-  </div>
+  <h2>Apply for a rental</h2>
+  <p>The application takes about five minutes. Our team reviews every one and contacts qualified applicants. Have your current landlord's contact info and your employer and income details ready.</p>
+  <form id="aform" class="rform" novalidate><p class="note" id="a-status">Loading the application…</p></form>
+  <div id="a-done" class="rdone" hidden tabindex="-1"><h3>Thanks, your application is in.</h3><p>We review every application and will reach out to qualified applicants. Questions? Call or text us.</p><button class="btn solid" type="button" id="a-again">Start another application</button></div>
+  <p class="note fb">Trouble with this form? <a id="a-fallback" href="#" target="_blank" rel="noopener">Open the application on Google Forms instead</a>.</p>
 </div></section>
 
 <section class="band repair" id="repair"><div class="wrap">
   <h2>Request a repair</h2>
   <p>Current tenants: fill this out and it goes straight to the landlord and gets logged, so nothing gets lost. You'll hear back within 24 hours.</p>
   <div class="emerg"><b>Emergency? Don't use the form.</b> If you smell gas, leave the home and call 911 and the gas company. For fire, call 911. For flooding, shut off the main water valve if you can, then call <a href="tel:+15555550142">(555) 555-0142</a> right away.</div>
-  <form id="rform" class="rform" novalidate><p class="note" id="r-status">Loading the repair form…</p></form>
+  <form id="rform" class="rform" novalidate><p class="note">Loading the repair form…</p></form>
   <div id="r-done" class="rdone" hidden tabindex="-1"><h3>Thanks, your request is in.</h3><p>The landlord has it and will reach out within 24 hours. If you gave an email, a confirmation is on its way.</p><button class="btn solid" type="button" id="r-again">Send another request</button></div>
   <p class="note">Trouble with this form? <a id="r-fallback" href="#" target="_blank" rel="noopener">Open it on Google Forms instead</a>.</p>
 </div></section>
@@ -248,7 +243,7 @@ dialog::backdrop{background:#000a}
 
 <script>
 {
-// Paste the real Google Form link here:
+// Apply buttons jump to the built-in application form (#apply).
 const FORM_URL = "";
 
 // ===== EDIT EACH HOME HERE =====
@@ -344,30 +339,36 @@ document.getElementById('dx').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); else if (e.target.closest('a[href^="#"]')) dlg.close(); });
 document.getElementById('props').addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.prop'); if (c) location.hash = c.dataset.id; });
 addEventListener('hashchange', route);
-// ===== Repair requests =====
-// The form below is drawn live from the Google Form, using the "form reader"
-// web app in the Repair log's Apps Script. Edit the Google Form and this
-// page follows on its own (within about 5 minutes).
-const REPAIR_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSexdAoUL87HmuHnAQLa_MY4wdikNYXkweq0xq58SJeI2FsKRw/viewform";
+// ===== Built-in forms (repair request + rental application) =====
+// Each form is drawn live from its Google Form through the "form reader" web app
+// in the Repair log's Apps Script. Edit the Google Form and this page follows on
+// its own (within about 5 minutes). Answers go to the real Google Form.
 const FORM_READER_URL = "https://script.google.com/macros/s/AKfycbxBjLxoFuxEwaQCDsztIIReANT9X0FBW-5e8TJhe-2RY30JfNoodoFC_g8VT0zO-nwC/exec";
-{
-  const rf = document.getElementById('rform'), done = document.getElementById('r-done');
-  document.getElementById('r-fallback').href = REPAIR_FORM_URL;
+const SITE_FORMS = {
+  repair: { url: "https://docs.google.com/forms/d/e/1FAIpQLSexdAoUL87HmuHnAQLa_MY4wdikNYXkweq0xq58SJeI2FsKRw/viewform", form: "rform", done: "r-done", again: "r-again", fallback: "r-fallback", send: "Send repair request", open: "Open the repair request form" },
+  apply:  { url: "https://docs.google.com/forms/d/e/1FAIpQLSdXxxXEvBpAoYFLr5hSfMYtsKD84LVtKFoUu-jRlH8TUhjKww/viewform", form: "aform", done: "a-done", again: "a-again", fallback: "a-fallback", send: "Submit application", open: "Open the rental application" }
+};
+const REPAIR_FORM_URL = SITE_FORMS.repair.url;
+function mountForm(key) {
+  const cfg = SITE_FORMS[key], rf = document.getElementById(cfg.form), done = document.getElementById(cfg.done);
+  document.getElementById(cfg.fallback).href = cfg.url;
   let spec = null;
-  const fallback = msg => { rf.innerHTML = `<p>${esc(msg)}</p><a class="btn solid" href="${esc(REPAIR_FORM_URL)}" target="_blank" rel="noopener">Open the repair request form</a>`; };
-  const inputType = t => /e-?mail/i.test(t) ? 'email' : /phone/i.test(t) ? 'tel' : 'text';
+  const fallback = msg => { rf.innerHTML = `<p>${esc(msg)}</p><a class="btn solid" href="${esc(cfg.url)}" target="_blank" rel="noopener">${esc(cfg.open)}</a>`; };
+  const inputType = t => /mail/i.test(t) ? 'email' : /phone/i.test(t) && !/&|and/i.test(t) ? 'tel' : 'text';
+  const auto = t => /full name|your name|^name/i.test(t) ? 'name' : /mail/i.test(t) ? 'email' : /phone/i.test(t) && !/&|and/i.test(t) ? 'tel' : /current address/i.test(t) ? 'street-address' : 'off';
   const field = (q, i) => {
-    const id = 'q' + i, star = q.required ? ' <span class="req" aria-hidden="true">*</span>' : '';
+    const id = key[0] + 'q' + i, star = q.required ? ' <span class="req" aria-hidden="true">*</span>' : '';
     const help = q.help ? `<p class="help" id="${id}-h">${esc(q.help)}</p>` : '';
     const desc = q.help ? ` aria-describedby="${id}-h"` : '';
+    const req = q.required ? ' required aria-required="true"' : '';
     if (q.type === 'section') return `<h3>${esc(q.title)}</h3>${help}`;
-    if (q.type === 'text') return `<div class="q" data-i="${i}"><label class="t" for="${id}">${esc(q.title)}${star}</label>${help}<input id="${id}" type="${inputType(q.title)}"${desc}${q.required?' required':''} autocomplete="${/name/i.test(q.title)?'name':/phone/i.test(q.title)?'tel':/e-?mail/i.test(q.title)?'email':'off'}"><span class="err" hidden></span></div>`;
-    if (q.type === 'paragraph') return `<div class="q" data-i="${i}"><label class="t" for="${id}">${esc(q.title)}${star}</label>${help}<textarea id="${id}"${desc}${q.required?' required':''}></textarea><span class="err" hidden></span></div>`;
+    if (q.type === 'text') return `<div class="q" data-i="${i}"><label class="t" for="${id}">${esc(q.title)}${star}</label>${help}<input id="${id}" type="${inputType(q.title)}"${desc}${req} autocomplete="${auto(q.title)}"><span class="err" hidden></span></div>`;
+    if (q.type === 'date') return `<div class="q" data-i="${i}"><label class="t" for="${id}">${esc(q.title)}${star}</label>${help}<input id="${id}" type="date"${desc}${req}><span class="err" hidden></span></div>`;
+    if (q.type === 'paragraph') return `<div class="q" data-i="${i}"><label class="t" for="${id}">${esc(q.title)}${star}</label>${help}<textarea id="${id}"${desc}${req}></textarea><span class="err" hidden></span></div>`;
     if (q.type === 'select') return `<div class="q" data-i="${i}"><label class="t" for="${id}">${esc(q.title)}${star}</label>${help}<select id="${id}"${desc}><option value="">Choose…</option>${q.choices.map(c=>`<option>${esc(c)}</option>`).join('')}</select><span class="err" hidden></span></div>`;
     if (q.type === 'radio' || q.type === 'checkbox') {
-      const kind = q.type;
-      const opts = q.choices.map((c, j) => `<label><input type="${kind}" name="${id}" id="${id}-${j}" value="${esc(c)}"> ${esc(c)}</label>`).join('');
-      const other = q.other ? `<label><input type="${kind}" name="${id}" id="${id}-o" value="__other_option__"> Other</label>` : '';
+      const opts = q.choices.map((c, j) => `<label><input type="${q.type}" name="${id}" id="${id}-${j}" value="${esc(c)}"> ${esc(c)}</label>`).join('');
+      const other = q.other ? `<label><input type="${q.type}" name="${id}" id="${id}-o" value="__other_option__"> Other</label>` : '';
       const otherBox = q.other ? `<input type="text" class="other" id="${id}-ot" aria-label="${esc(q.title)}: other" placeholder="Other (type here)">` : '';
       return `<fieldset class="q" data-i="${i}"><legend>${esc(q.title)}${star}</legend>${help}<div class="chips">${opts}${other}</div>${otherBox}<span class="err" hidden></span></fieldset>`;
     }
@@ -375,37 +376,40 @@ const FORM_READER_URL = "https://script.google.com/macros/s/AKfycbxBjLxoFuxEwaQC
   };
   const render = s => {
     spec = s;
-    if (!s.accepting) return fallback("Online repair requests are paused right now. Please call or text us.");
-    if (s.items.some(q => q.type === 'unsupported')) return fallback("Tap below to open the repair request form.");
-    rf.innerHTML = s.items.map(field).join('') + `<div><button class="btn solid" type="submit" id="r-send">Send repair request</button> <span class="note" id="r-msg" role="status"></span></div>`;
+    if (!s || s.error || !s.items) return fallback("Tap below to open the form.");
+    if (!s.accepting) return fallback("This form isn't taking responses right now. Please call or text us.");
+    if (s.items.some(q => q.type === 'unsupported')) return fallback("Tap below to open the form.");
+    rf.innerHTML = s.items.map(field).join('') + `<div><button class="btn solid" type="submit">${esc(cfg.send)}</button> <span class="note msg" role="status"></span></div>`;
     rf.querySelectorAll('.other').forEach(o => o.addEventListener('input', () => { const box = o.closest('.q').querySelector('input[value="__other_option__"]'); if (o.value && box && !box.checked) box.checked = true; }));
   };
   const answers = () => {
     const p = new URLSearchParams(), problems = [];
     spec.items.forEach((q, i) => {
       if (!q.entry) return;
-      const el = rf.querySelector(`[data-i="${i}"]`), err = el.querySelector('.err'), key = 'entry.' + q.entry;
+      const el = rf.querySelector(`[data-i="${i}"]`), err = el.querySelector('.err'), key2 = 'entry.' + q.entry;
       let vals = [];
-      if (q.type === 'text' || q.type === 'paragraph' || q.type === 'select') { const v = el.querySelector('input,textarea,select').value.trim(); if (v) vals = [v]; }
+      if (['text', 'paragraph', 'select', 'date'].includes(q.type)) { const v = el.querySelector('input,textarea,select').value.trim(); if (v) vals = [v]; }
       else {
         el.querySelectorAll('input:checked').forEach(b => vals.push(b.value));
         const ot = el.querySelector('.other');
-        if (vals.includes('__other_option__')) { if (ot && ot.value.trim()) p.append(key + '.other_option_response', ot.value.trim()); else vals = vals.filter(v => v !== '__other_option__'); }
+        if (vals.includes('__other_option__')) { if (ot && ot.value.trim()) p.append(key2 + '.other_option_response', ot.value.trim()); else vals = vals.filter(v => v !== '__other_option__'); }
       }
       let msg = '';
       if (q.required && !vals.length) msg = 'Please answer this one.';
-      else if (vals.length && q.type === 'text' && /e-?mail/i.test(q.title) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(vals[0])) msg = 'That email doesn\'t look right.';
+      else if (vals.length && q.type === 'text' && /mail/i.test(q.title) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(vals[0])) msg = 'That email doesn\'t look right.';
       el.classList.toggle('bad', !!msg); err.hidden = !msg; err.textContent = msg;
       if (msg) problems.push(el);
-      vals.forEach(v => p.append(key, v));
+      if (q.type === 'date' && vals.length) { const [y, m, d] = vals[0].split('-'); p.append(key2 + '_year', y); p.append(key2 + '_month', String(+m)); p.append(key2 + '_day', String(+d)); }
+      else vals.forEach(v => p.append(key2, v));
     });
+    if (spec.pages > 1) p.append('pageHistory', Array.from({ length: spec.pages }, (_, n) => n).join(','));
     return { p, problems };
   };
   rf.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!spec) return;
+    if (!spec || !spec.items) return;
     const { p, problems } = answers();
-    const msg = document.getElementById('r-msg'), btn = document.getElementById('r-send');
+    const msg = rf.querySelector('.msg'), btn = rf.querySelector('button[type=submit]');
     if (problems.length) { msg.textContent = 'A few answers are missing.'; problems[0].scrollIntoView({ block: 'center' }); (problems[0].querySelector('input,textarea,select') || problems[0]).focus({ preventScroll: true }); return; }
     btn.disabled = true; msg.textContent = 'Sending…';
     try {
@@ -415,12 +419,14 @@ const FORM_READER_URL = "https://script.google.com/macros/s/AKfycbxBjLxoFuxEwaQC
       msg.textContent = "Couldn't send. Check your connection, or use the Google Forms link below.";
     } finally { btn.disabled = false; }
   });
-  document.getElementById('r-again').addEventListener('click', () => { render(spec); rf.hidden = false; done.hidden = true; });
-  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 10000);
-  fetch(FORM_READER_URL, { signal: ctl.signal }).then(r => r.json()).then(render)
-    .catch(() => fallback("Tap below to open the repair request form."))
+  document.getElementById(cfg.again).addEventListener('click', () => { render(spec); rf.hidden = false; done.hidden = true; });
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 12000);
+  fetch(FORM_READER_URL + '?form=' + key, { signal: ctl.signal }).then(r => r.json()).then(render)
+    .catch(() => fallback("Tap below to open the form."))
     .finally(() => clearTimeout(timer));
 }
+mountForm('apply');
+mountForm('repair');
 const filt = document.getElementById('filters');
 filt.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -432,10 +438,6 @@ document.getElementById('faqs').innerHTML = faqs.map(f => `<details><summary>${e
 document.getElementById('yr').textContent = new Date().getFullYear();
 function wireForm(root){ if (FORM_URL) for (const a of root.querySelectorAll('.js-form')) { a.href = FORM_URL; a.target = '_blank'; a.rel = 'noopener'; } }
 wireForm(document);
-if (!FORM_URL) {
-  document.getElementById('formnote').textContent = "The Google Form link hasn't been added yet. Check back soon or give us a call.";
-  const b = document.getElementById('formbtn'); b.removeAttribute('target'); b.href = '#contact'; b.textContent = 'Contact us instead';
-}
 route();
 }
 </script>
