@@ -8,7 +8,8 @@ const FORM_READER_URL = "https://script.google.com/macros/s/AKfycbxBjLxoFuxEwaQC
 const SITE_FORMS = {
   repair: { url: "https://docs.google.com/forms/d/e/1FAIpQLSexdAoUL87HmuHnAQLa_MY4wdikNYXkweq0xq58SJeI2FsKRw/viewform", form: "rform", done: "r-done", again: "r-again", fallback: "r-fallback", send: "Send repair request", open: "Open the repair request form" },
   apply:  { url: "https://docs.google.com/forms/d/e/1FAIpQLSdXxxXEvBpAoYFLr5hSfMYtsKD84LVtKFoUu-jRlH8TUhjKww/viewform", form: "aform", done: "a-done", again: "a-again", fallback: "a-fallback", send: "Submit application", open: "Open the rental application" },
-  waitlist: { url: "https://docs.google.com/forms/d/e/1FAIpQLSeUmwHIujqVANiadwlSGnOuy2JQCRL2CrpXqttEdt2ePRnFGA/viewform", form: "wform", done: "w-done", again: "w-again", fallback: "w-fallback", send: "Join the waitlist", open: "Open the waitlist form", onRender: () => pickHome() }
+  waitlist: { url: "https://docs.google.com/forms/d/e/1FAIpQLSeUmwHIujqVANiadwlSGnOuy2JQCRL2CrpXqttEdt2ePRnFGA/viewform", form: "wform", done: "w-done", again: "w-again", fallback: "w-fallback", send: "Join the waitlist", open: "Open the waitlist form", onRender: () => pickHome() },
+  showing: { url: "https://docs.google.com/forms/d/e/1FAIpQLSelo2VLUGBna-oeIN_6FkPS--luIqaDPJjtfdDHh8JS4fkFSw/viewform", form: "sform", done: "s-done", again: "s-again", fallback: "s-fallback", send: "Request a showing", open: "Open the showing form", onRender: () => fillApp() }
 };
 const REPAIR_FORM_URL = SITE_FORMS.repair.url;
 function mountForm(key) {
@@ -91,3 +92,6 @@ function mountForm(key) {
 // The waitlist page pre-ticks the home passed as ?home=...
 let wlHome = new URLSearchParams(location.search).get('home');
 function pickHome(){ if (!wlHome) return; document.querySelectorAll('#wform input[type=checkbox]').forEach(b => { if (b.value === wlHome) b.checked = true; }); }
+// The showing page fills in the Application ID passed as ?app=... (from the invite email)
+const showApp = new URLSearchParams(location.search).get('app');
+function fillApp(){ if (!showApp) return; const q = [...document.querySelectorAll('#sform .q')].find(el => /application id/i.test(el.textContent)); const inp = q && q.querySelector('input'); if (inp) inp.value = showApp; }
