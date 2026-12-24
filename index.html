@@ -227,10 +227,16 @@ addEventListener('hashchange', route);
 // Forms are drawn by forms.js (shared with the waitlist and repair pages)
 mountForm('apply');
 // How many people are waiting for each home
+// Status, move-in date and rent come live from the Homes tab in Brandon's sheet (the values above are the backup).
+const applyHomes = list => (list || []).forEach(x => { const h = homes.find(y => y.name === x.name); if (!h || !ST[x.status]) return;
+  h.status = x.status; h.availDate = x.availDate || (x.status === 'available' ? 'Now' : x.status === 'rented' ? 'Join the waitlist' : 'Date to be announced');
+  if (x.rent) h.rent = x.rent; });
+try { const s = JSON.parse(localStorage.getItem('homes_live')); if (s && Date.now() - s.at < 86400000) { applyHomes(s.list); drawCards(); } } catch (e) {}
 fetch(FORM_READER_URL + '?counts=1').then(r => r.json()).then(d => {
   const c = (d && d.counts) || {};
   homes.forEach(h => { WAIT[h.name] = Object.keys(c).filter(k => k.indexOf(h.name) === 0).reduce((t, k) => t + c[k], 0); });
-  drawCards();
+  if (d && Array.isArray(d.homes) && d.homes.length) { applyHomes(d.homes); try { localStorage.setItem('homes_live', JSON.stringify({ at: Date.now(), list: d.homes })); } catch (e) {} }
+  drawCards(); route();
 }).catch(() => {});
 const filt = document.getElementById('filters');
 filt.addEventListener('click', e => {
