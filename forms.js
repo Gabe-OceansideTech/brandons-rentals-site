@@ -84,9 +84,19 @@ function mountForm(key) {
     } finally { btn.disabled = false; }
   });
   document.getElementById(cfg.again).addEventListener('click', () => { render(spec); rf.hidden = false; done.hidden = true; });
-  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 12000);
-  fetch(FORM_READER_URL + '?form=' + key, { signal: ctl.signal }).then(r => r.json()).then(render)
-    .catch(() => fallback("Tap below to open the form."))
+  // Show the last copy saved on this device right away (not for showing times, which change often),
+  // then swap in the fresh copy if it changed and the visitor hasn't started typing.
+  const store = 'form_' + key, sig = s => JSON.stringify(s && s.items) + (s && s.accepting);
+  let typed = false; rf.addEventListener('input', () => { typed = true; });
+  let saved = null;
+  if (key !== 'showing') { try { saved = JSON.parse(localStorage.getItem(store)); } catch (e) {} }
+  if (saved && saved.items) render(saved);
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 20000);
+  fetch(FORM_READER_URL + '?form=' + key, { signal: ctl.signal }).then(r => r.json()).then(s => {
+      if (s && s.items && !s.error) { try { localStorage.setItem(store, JSON.stringify(s)); } catch (e) {} }
+      if (!saved || (!typed && s && s.items && sig(s) !== sig(saved))) render(s);
+    })
+    .catch(() => { if (!saved) fallback("Tap below to open the form."); })
     .finally(() => clearTimeout(timer));
 }
 // The waitlist page pre-ticks the home passed as ?home=...
