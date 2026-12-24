@@ -9,7 +9,7 @@ const SITE_FORMS = {
   repair: { url: "https://docs.google.com/forms/d/e/1FAIpQLSexdAoUL87HmuHnAQLa_MY4wdikNYXkweq0xq58SJeI2FsKRw/viewform", form: "rform", done: "r-done", again: "r-again", fallback: "r-fallback", send: "Send repair request", open: "Open the repair request form" },
   apply:  { url: "https://docs.google.com/forms/d/e/1FAIpQLSdXxxXEvBpAoYFLr5hSfMYtsKD84LVtKFoUu-jRlH8TUhjKww/viewform", form: "aform", done: "a-done", again: "a-again", fallback: "a-fallback", send: "Submit application", open: "Open the rental application" },
   waitlist: { url: "https://docs.google.com/forms/d/e/1FAIpQLSeUmwHIujqVANiadwlSGnOuy2JQCRL2CrpXqttEdt2ePRnFGA/viewform", form: "wform", done: "w-done", again: "w-again", fallback: "w-fallback", send: "Join the waitlist", open: "Open the waitlist form", onRender: () => pickHome() },
-  showing: { url: "https://docs.google.com/forms/d/e/1FAIpQLSelo2VLUGBna-oeIN_6FkPS--luIqaDPJjtfdDHh8JS4fkFSw/viewform", form: "sform", done: "s-done", again: "s-again", fallback: "s-fallback", send: "Request a showing", open: "Open the showing form", onRender: () => fillApp() }
+  showing: { url: "https://docs.google.com/forms/d/e/1FAIpQLSelo2VLUGBna-oeIN_6FkPS--luIqaDPJjtfdDHh8JS4fkFSw/viewform", form: "sform", done: "s-done", again: "s-again", fallback: "s-fallback", send: "Book this time", open: "Open the showing form", closed: "No times are open right now. Please check back in a day or two, or reply to your invite email and we'll find a time with you.", onRender: () => fillApp() }
 };
 const REPAIR_FORM_URL = SITE_FORMS.repair.url;
 function mountForm(key) {
@@ -40,7 +40,7 @@ function mountForm(key) {
   const render = s => {
     spec = s;
     if (!s || s.error || !s.items) return fallback("Tap below to open the form.");
-    if (!s.accepting) return fallback("This form isn't taking responses right now. Please call or text us.");
+    if (!s.accepting) return cfg.closed ? (rf.innerHTML = `<p>${esc(cfg.closed)}</p>`) : fallback("This form isn't taking responses right now. Please call or text us.");
     if (s.items.some(q => q.type === 'unsupported')) return fallback("Tap below to open the form.");
     rf.innerHTML = s.items.map(field).join('') + `<div><button class="btn solid" type="submit">${esc(cfg.send)}</button> <span class="note msg" role="status"></span></div>`;
     rf.querySelectorAll('.other').forEach(o => o.addEventListener('input', () => { const box = o.closest('.q').querySelector('input[value="__other_option__"]'); if (o.value && box && !box.checked) box.checked = true; }));
