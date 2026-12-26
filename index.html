@@ -12,13 +12,13 @@
 <body>
 
 <div class="top"><div class="wrap"><span class="lease">Now leasing for 2027</span><a href="tel:+15555550142">(555) 555-0142</a><a href="repair.html">Request a repair</a><a href="#contact">Tenant portal</a></div></div>
-<nav><div class="wrap"><b><a href="index.html" style="color:inherit;text-decoration:none">Garland Enterprises</a></b><div class="links"><a href="#homes">Homes</a><a href="#contact">Contact</a><a href="#faq">FAQ</a><a class="go" href="#apply">Apply</a></div></div></nav>
+<nav><div class="wrap"><b><a href="index.html" style="color:inherit;text-decoration:none">Garland Enterprises</a></b><div class="links"><a href="#homes">Homes</a><a href="#contact">Contact</a><a href="#faq">FAQ</a><a class="go" href="apply.html">Apply</a></div></div></nav>
 
 <header class="band"><div class="wrap">
   <div>
     <h1>Well-kept homes from a team that picks up the phone</h1>
     <p>Garland Enterprises manages a small group of rental homes. Quick repairs, straight answers, and one team you deal with from your first tour to move-out.</p>
-    <div class="acts"><a class="btn primary js-form" href="#apply">Apply for a rental</a><a class="btn ghost" href="#homes">See the homes</a></div>
+    <div class="acts"><a class="btn primary js-form" href="apply.html">Apply for a rental</a><a class="btn ghost" href="#homes">See the homes</a></div>
     <div class="facts"><div><strong>3</strong>homes</div><div><strong>1</strong>team to call</div><div><strong>24h</strong>repair response</div></div>
   </div>
   <svg viewBox="0 0 640 400" role="img" aria-label="Illustration of three houses on a street at dusk">
@@ -78,12 +78,9 @@
   <div class="steps" id="steps"></div>
 </div></section>
 
-<section class="band apply" id="apply"><div class="wrap">
-  <h2>Apply for a rental</h2>
-  <p>The application takes about five minutes. Our team reviews every one and contacts qualified applicants. Have your current landlord's contact info and your employer and income details ready.</p>
-  <form id="aform" class="rform" novalidate><p class="note" id="a-status">Loading the application…</p></form>
-  <div id="a-done" class="rdone" hidden tabindex="-1"><h3>Thanks, your application is in.</h3><p>We review every application and will reach out to qualified applicants. Questions? Call or text us.</p><button class="btn solid" type="button" id="a-again">Start another application</button></div>
-  <p class="note fb">Trouble with this form? <a id="a-fallback" href="#" target="_blank" rel="noopener">Open the application on Google Forms instead</a>.</p>
+<section class="band apply" id="apply"><div class="wrap cta">
+  <div><h2>Apply for a rental</h2><p>The application takes about five minutes. Our team reviews every one and contacts qualified applicants. Have your current landlord's contact info and your employer and income details ready.</p></div>
+  <a class="btn solid" href="apply.html">Start your application</a>
 </div></section>
 
 <section class="band repair" id="repair"><div class="wrap cta">
@@ -117,7 +114,7 @@
 <script src="forms.js"></script>
 <script>
 {
-// Apply buttons jump to the built-in application form (#apply).
+// Apply buttons go to the application page (apply.html).
 const FORM_URL = "";
 
 // ===== EDIT EACH HOME HERE =====
@@ -210,7 +207,7 @@ function openHome(h){
     ${h.shopping.length?`<div><h4>Shopping</h4>${list(h.shopping)}</div>`:''}
   </div>
   <p class="note">To qualify: credit check, background check, proof of income, references and renter’s insurance. Rent can be paid online or by Zelle, Venmo or Cash App.</p>
-  <div class="dfoot">${h.status==='available' ? '<a class="btn solid js-form" href="#apply">Apply for this home</a>' : `<a class="btn solid" href="${wlLink(h)}">Join the waitlist</a>`}${h.status==='soon' ? '<a class="btn out js-form" href="#apply">Apply now</a>' : ''}<a class="btn out" href="#contact" id="dcontact">Ask us a question</a></div>`;
+  <div class="dfoot">${h.status==='available' ? '<a class="btn solid js-form" href="apply.html">Apply for this home</a>' : `<a class="btn solid" href="${wlLink(h)}">Join the waitlist</a>`}${h.status==='soon' ? '<a class="btn out js-form" href="apply.html">Apply now</a>' : ''}<a class="btn out" href="#contact" id="dcontact">Ask us a question</a></div>`;
   wireForm(document.getElementById('dbody'));
   if (!dlg.open) dlg.showModal();
 }
@@ -225,7 +222,6 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); else if 
 document.getElementById('props').addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.prop'); if (c && !c.classList.contains('rented')) location.hash = c.dataset.id; });
 addEventListener('hashchange', route);
 // Forms are drawn by forms.js (shared with the waitlist and repair pages)
-mountForm('apply');
 // How many people are waiting for each home
 // Status, move-in date and rent come live from the Homes tab in Brandon's sheet (the values above are the backup).
 const applyHomes = list => (list || []).forEach(x => { const h = homes.find(y => y.name === x.name); if (!h || !ST[x.status]) return;
