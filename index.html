@@ -184,7 +184,7 @@ function drawCards(){
     const btns = rented
       ? `<a class="btn solid" href="${wlLink(h)}">Join the waitlist</a>`
       : `<a class="btn solid" href="#${esc(h.id)}">See full listing</a>${h.status==='soon'?`<a class="btn out" href="${wlLink(h)}">Join the waitlist</a>`:''}`;
-    return `<article class="prop${rented?' rented':''}" data-id="${esc(h.id)}"${rented?' aria-disabled="true"':''}>${pic(h)}<div class="in">${badge(h)}<h3>${esc(h.name)}</h3><div class="addr">${esc(where(h))}</div><div class="rent">${esc(h.rent)} <small>/ month</small></div><div class="tags"><span>${h.beds} bed</span><span>${h.baths} bath</span><span>${esc(h.sqft)} sq ft</span>${n?`<span class="wl">${n} on the waitlist</span>`:''}</div><div class="acts2">${btns}</div></div></article>`;
+    return `<article class="prop${rented?' rented':''}" data-id="${esc(h.id)}"${rented?' aria-disabled="true"':''}>${pic(h)}<div class="in">${badge(h)}<h3>${esc(h.name)}</h3><div class="addr">${esc(where(h))}</div><div class="rent">${esc(h.rent)} <small>/ month</small></div><div class="tags"><span>${h.beds} bed</span><span>${h.baths} bath</span><span>${esc(h.sqft)} sq ft</span></div><div class="acts2">${btns}</div></div></article>`;
   }).join('');
   try { applyFilter(); } catch (e) {}
 }
