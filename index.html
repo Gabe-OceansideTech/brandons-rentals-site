@@ -154,7 +154,7 @@ const homes = [
    parking:"Driveway (1 car) plus street parking",
    extras:["End unit","Sun room","Fenced back yard","Shed and basement storage","Carpet","Ceiling fans","Walk-in closet","Smart thermostat","Smoke and CO detectors, deadbolts","Wired for cable or fiber internet","Smoking outside only","No HOA"],
    schools:[], transit:[], shopping:[],
-   photos:[]}
+   tour:"tour-two-bedroom", tourNote:"For now this video shows our two-bedroom layout. A tour of this three-bedroom home is coming after the renovation.", photos:[]}
 ];
 const ST = {available:["Available","b-available"], soon:["Coming soon","b-soon"], rented:["Rented","b-rented"]};
 const steps = [
@@ -203,7 +203,7 @@ function openHome(h){
     <div><h4>Tenant pays</h4>${list(h.utilities.tenantPays)}</div>
     <div><h4>Appliances</h4>${list(h.appliances)}</div>
     <div><h4>Home details</h4>${list(['Laundry: '+h.laundry,'Parking: '+h.parking,'Heating and cooling: '+h.climate,'Built: '+h.yearBuilt,...h.extras])}</div>
-    ${h.tour && h.status!=='rented'?`<div class="tourbox"><h4>Walk through the home</h4><video controls playsinline preload="none" poster="${esc(h.tour)}.jpg" aria-label="Walkthrough video of ${esc(h.name)}"><source src="${esc(h.tour)}.mp4" type="video/mp4"></video><p class="note">Layout preview with estimated sizes. Finishes and furniture may differ.</p></div>`:''}
+    ${h.tour && h.status!=='rented'?`<div class="tourbox"><h4>Walk through the home</h4><video controls playsinline preload="none" poster="${esc(h.tour)}.jpg" aria-label="Walkthrough video of ${esc(h.name)}"><source src="${esc(h.tour)}.mp4" type="video/mp4"></video><p class="note">${esc(h.tourNote || 'Layout preview with estimated sizes. Finishes and furniture may differ.')}</p></div>`:''}
     ${h.status!=='rented'?`<div class="mapbox"><h4>Where it is</h4><div class="mapf"><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(h.addr)}&z=15&output=embed" loading="lazy" title="Map of ${esc(h.addr)}" referrerpolicy="no-referrer-when-downgrade"></iframe></div><p class="note">${esc(h.addr)} · <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(h.addr)}" target="_blank" rel="noopener">Get directions ↗</a></p></div>`:''}
     <div><h4>Pets and lease</h4>${list(['Pets: '+h.pets,'Lease: '+h.lease])}</div>
     ${h.schools.length?`<div><h4>Nearby schools</h4>${list(h.schools)}</div>`:''}
