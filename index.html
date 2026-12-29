@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A small landlord company's website for a few rental homes. Visitors filter homes by availability, open a full listing with rent, size, utilities and features, read how renting works and the FAQ, apply through a built-in rental application, and tenants can open a repair request form. Brick-red illustrated header with three houses and a dark top bar, like a local property management homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261229">
+<link rel="stylesheet" href="style.css?v=20261229b">
 </head>
 <body>
 
@@ -120,6 +120,7 @@ const FORM_URL = "";
 // ===== EDIT EACH HOME HERE =====
 // status: "available", "soon" (coming soon) or "rented"
 // photos: file names of photos added to the site, e.g. ["home1-front.jpg"]
+// tour: name of a walkthrough video (tour-two-bedroom = tour-two-bedroom.mp4 + .jpg cover), shown above the map
 const homes = [
   {id:"home-1", name:"Green Blade Residence 1", addr:"228 Green Blade Dr, Dover, DE 19904", status:"rented", availDate:"Join the waitlist",
    rent:"$1,700", deposit:"$1,700", beds:2, baths:1.5, sqft:"1,120", yearBuilt:"1983", type:"Two-story townhouse", c:"#fbf3ee",
@@ -131,7 +132,7 @@ const homes = [
    parking:"Back driveway (1 car) plus street parking",
    extras:["Back deck","New carpet and fresh paint","Unfinished basement for storage","Ceiling fans","Walk-in closet","Smart thermostat","Smoke and CO detectors, deadbolts","Wired for cable or fiber internet","Smoking outside only","No HOA"],
    schools:[], transit:[], shopping:[],
-   photos:[]},
+   tour:"tour-two-bedroom", photos:[]},
   {id:"home-2", name:"Green Blade Residence 2", addr:"266 Green Blade Dr, Dover, DE 19904", status:"rented", availDate:"Join the waitlist",
    rent:"$1,700", deposit:"$1,700", beds:2, baths:1.5, sqft:"1,120", yearBuilt:"1983", type:"Two-story townhouse", c:"#ffffff",
    about:"Two-bedroom townhouse with new LVP flooring, fresh paint and a back deck. Two stories plus an unfinished basement.",
@@ -142,7 +143,7 @@ const homes = [
    parking:"Driveway (1 car) plus street parking",
    extras:["Back deck","New LVP flooring and fresh paint","Unfinished basement","Blinds","Ceiling fans","Walk-in closet","Smart thermostat","Outdoor lighting","Smoke and CO detectors, deadbolts","Wired for cable or fiber internet","Smoking outside only","No HOA"],
    schools:[], transit:[], shopping:[],
-   photos:[]},
+   tour:"tour-two-bedroom", photos:[]},
   {id:"home-3", name:"Green Blade Residence 3", addr:"281 Green Blade Dr, Dover, DE 19904", status:"soon", availDate:"After renovation",
    rent:"$1,900", deposit:"$1,900", beds:3, baths:2.5, sqft:"1,200", yearBuilt:"1983", type:"End-unit townhouse", c:"#fbf3ee",
    about:"Three-bedroom end-unit townhouse with a sun room, a fenced back yard and a shed. Two stories plus an unfinished basement for storage. This home is being renovated now, and the move-in date will be announced once the work is finished. Join the waitlist to be first in line.",
@@ -202,6 +203,7 @@ function openHome(h){
     <div><h4>Tenant pays</h4>${list(h.utilities.tenantPays)}</div>
     <div><h4>Appliances</h4>${list(h.appliances)}</div>
     <div><h4>Home details</h4>${list(['Laundry: '+h.laundry,'Parking: '+h.parking,'Heating and cooling: '+h.climate,'Built: '+h.yearBuilt,...h.extras])}</div>
+    ${h.tour && h.status!=='rented'?`<div class="tourbox"><h4>Walk through the home</h4><video controls playsinline preload="none" poster="${esc(h.tour)}.jpg" aria-label="Walkthrough video of ${esc(h.name)}"><source src="${esc(h.tour)}.mp4" type="video/mp4"></video><p class="note">Layout preview with estimated sizes. Finishes and furniture may differ.</p></div>`:''}
     ${h.status!=='rented'?`<div class="mapbox"><h4>Where it is</h4><div class="mapf"><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(h.addr)}&z=15&output=embed" loading="lazy" title="Map of ${esc(h.addr)}" referrerpolicy="no-referrer-when-downgrade"></iframe></div><p class="note">${esc(h.addr)} · <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(h.addr)}" target="_blank" rel="noopener">Get directions ↗</a></p></div>`:''}
     <div><h4>Pets and lease</h4>${list(['Pets: '+h.pets,'Lease: '+h.lease])}</div>
     ${h.schools.length?`<div><h4>Nearby schools</h4>${list(h.schools)}</div>`:''}
@@ -219,6 +221,7 @@ function route(){
 }
 const back = () => { if (homes.some(x => '#'+x.id === location.hash)) history.replaceState(null,'',location.pathname+location.search+'#homes'); };
 dlg.addEventListener('close', back);
+dlg.addEventListener('close', () => dlg.querySelectorAll('video').forEach(v => v.pause()));
 document.getElementById('dx').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); else if (e.target.closest('a[href^="#"]')) dlg.close(); });
 document.getElementById('props').addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.prop'); if (c && !c.classList.contains('rented')) location.hash = c.dataset.id; });
@@ -229,12 +232,19 @@ addEventListener('hashchange', route);
 const applyHomes = list => (list || []).forEach(x => { const h = homes.find(y => y.name === x.name); if (!h || !ST[x.status]) return;
   h.status = x.status; h.availDate = x.availDate || (x.status === 'available' ? 'Now' : x.status === 'rented' ? 'Join the waitlist' : 'Date to be announced');
   if (x.rent) h.rent = x.rent; });
+// ?preview=open shows every home as open in this browser only (for Gabe and Brandon to look). The sheet, waitlist and other visitors are untouched.
+const PREVIEW = new URLSearchParams(location.search).get('preview') === 'open';
+function applyPreview(){ if (!PREVIEW) return; homes.forEach(h => { h.status = 'available'; h.availDate = 'Now'; }); }
+if (PREVIEW) { const b = document.createElement('div'); b.className = 'previewbar'; b.textContent = 'Preview: every home is shown as open. Only you see this. Real visitors see the real status.'; document.body.prepend(b); }
 try { const s = JSON.parse(localStorage.getItem('homes_live')); if (s && Date.now() - s.at < 86400000) { applyHomes(s.list); drawCards(); } } catch (e) {}
+applyPreview(); drawCards();
 fetch(FORM_READER_URL + '?counts=1').then(r => r.json()).then(d => {
   const c = (d && d.counts) || {};
-  homes.forEach(h => { WAIT[h.name] = Object.keys(c).filter(k => k.indexOf(h.name) === 0).reduce((t, k) => t + c[k], 0); });
+  homes.forEach(h => { WAIT[h.name] = Object.keys(c).filter(k => k === h.name || k.indexOf(h.name + ' (') === 0).reduce((t, k) => t + c[k], 0); });
   if (d && Array.isArray(d.homes) && d.homes.length) { applyHomes(d.homes); try { localStorage.setItem('homes_live', JSON.stringify({ at: Date.now(), list: d.homes })); } catch (e) {} }
-  drawCards(); route();
+  applyPreview(); drawCards();
+  const playing = dlg.open && [...dlg.querySelectorAll('video')].some(v => !v.paused);
+  if (!playing) route();
 }).catch(() => {});
 const filt = document.getElementById('filters');
 filt.addEventListener('click', e => {
