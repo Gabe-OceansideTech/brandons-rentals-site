@@ -92,6 +92,7 @@ dialog::backdrop{background:#000a}
 .sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 32px;margin-top:8px}
 .sec h4{margin:0 0 6px;font-size:17px;color:var(--brick)}
 .sec ul{margin:0;padding-left:18px}.sec li{margin:3px 0}
+.mapbox{grid-column:1/-1}.mapf{border-radius:12px;overflow:hidden;height:300px;background:var(--card)}.mapf iframe{border:0;width:100%;height:100%;display:block}.mapbox .note{margin-top:8px}.mapbox .note a{color:var(--brick);font-weight:600}
 .dfoot{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
 .top{background:#1d1716;color:#f4eeec;font-size:14px;padding:0 max(5vw,16px)}
 .top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;min-height:40px}
