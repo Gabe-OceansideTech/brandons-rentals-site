@@ -62,6 +62,12 @@ function mountForm(key) {
       if (q.required && !vals.length) msg = 'Please answer this one.';
       else if (vals.length && q.type === 'text' && /mail/i.test(q.title) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(vals[0])) msg = 'That email doesn\'t look right.';
       el.classList.toggle('bad', !!msg); err.hidden = !msg; err.textContent = msg;
+      if (!err.id) err.id = el.querySelector('input,textarea,select').id.replace(/-\d+$/, '') + '-err';
+      el.querySelectorAll('input,textarea,select').forEach(c => {
+        const d = (c.getAttribute('aria-describedby') || '').split(' ').filter(x => x && x !== err.id);
+        if (msg) { c.setAttribute('aria-invalid', 'true'); d.push(err.id); } else c.removeAttribute('aria-invalid');
+        if (d.length) c.setAttribute('aria-describedby', d.join(' ')); else c.removeAttribute('aria-describedby');
+      });
       if (msg) problems.push(el);
       if (q.type === 'date' && vals.length) { const [y, m, d] = vals[0].split('-'); p.append(key2 + '_year', y); p.append(key2 + '_month', String(+m)); p.append(key2 + '_day', String(+d)); }
       else vals.forEach(v => p.append(key2, v));
