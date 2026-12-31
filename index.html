@@ -205,7 +205,7 @@ function openHome(h){
     <div><h4>Appliances</h4>${list(h.appliances)}</div>
     <div><h4>Home details</h4>${list(['Laundry: '+h.laundry,'Parking: '+h.parking,'Heating and cooling: '+h.climate,'Built: '+h.yearBuilt,...h.extras])}</div>
     ${h.tour && h.status!=='rented'?`<div class="tourbox"><h4>Walk through the home</h4><video controls playsinline preload="none" poster="${esc(h.tour)}.jpg" aria-label="Walkthrough video of ${esc(h.name)}"><source src="${esc(h.tour)}.mp4" type="video/mp4"></video><p class="note">${esc(h.tourNote || 'Layout preview with estimated sizes. Finishes and furniture may differ.')}</p></div>`:''}
-    ${h.status!=='rented' && h.addr?`<div class="mapbox"><h4>Where it is</h4><div class="mapf off"><button type="button" class="mapbtn" data-map="${esc(h.addr)}">Show map</button><p class="note">The map comes from Google Maps, which loads only when you tap.</p></div><p class="note">${esc(h.addr)} · <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(h.addr)}" target="_blank" rel="noopener">Get directions ↗</a></p></div>`:''}
+    ${h.status!=='rented' && h.addr?`<div class="mapbox"><h4>Where it is</h4><div class="mapf"><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(h.addr)}&z=15&output=embed" title="Map of ${esc(h.addr)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><p class="note">${esc(h.addr)} · <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(h.addr)}" target="_blank" rel="noopener">Get directions ↗</a></p></div>`:''}
     <div><h4>Pets and lease</h4>${list(['Pets: '+h.pets,'Lease: '+h.lease])}</div>
     ${h.schools.length?`<div><h4>Nearby schools</h4>${list(h.schools)}</div>`:''}
     ${h.transit.length?`<div><h4>Transit</h4>${list(h.transit)}</div>`:''}
@@ -214,11 +214,6 @@ function openHome(h){
   <p class="note">To qualify: credit check, background check, proof of income, references and renter’s insurance. Rent can be paid by Zelle, Venmo or Cash App.</p>
   <div class="dfoot">${h.status==='available' ? '<a class="btn solid js-form" href="apply.html">Apply for this home</a>' : `<a class="btn solid" href="${wlLink(h)}">Join the waitlist</a>`}${h.status==='soon' && !NOT_READY.test(h.availDate) ? '<a class="btn out js-form" href="apply.html">Apply now</a>' : ''}<a class="btn out" href="#contact" id="dcontact">Ask us a question</a></div>`;
   wireForm(document.getElementById('dbody'));
-  document.querySelectorAll('#dbody .mapbtn').forEach(b => b.addEventListener('click', () => {
-    const box = b.parentNode, a = b.dataset.map, f = document.createElement('iframe');
-    f.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(a) + '&z=15&output=embed'; f.title = 'Map of ' + a; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
-    box.classList.remove('off'); box.replaceChildren(f); f.setAttribute('tabindex', '0'); f.focus();
-  }));
   if (!dlg.open) dlg.showModal();
 }
 function route(){
